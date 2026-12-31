@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>备用预览 · 订单积分到账通知</title>
+<style>
+:root{--ink:#112d40;--teal:#007c70;--coral:#e9603e;--line:#d9e0df;--gray:#506674}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f7f6f0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1060px,91%);margin:auto}
+header{padding:21px 0;border-bottom:1px solid #cbd6d6;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+header b{font-size:16px;display:flex;align-items:center;gap:12px}header em{background:var(--coral);width:12px;height:12px;display:inline-block;border-radius:50%}
+header span,small{color:var(--gray)}
+main{display:grid;grid-template-columns:1fr 1.1fr;gap:7%;align-items:start;margin:clamp(32px,6vh,74px) 0 48px}
+h1{font-size:clamp(30px,3vw,40px);line-height:1.25;margin:12px 0 15px;letter-spacing:-.025em}
+p{margin:10px 0} .kicker{font-size:13px;color:var(--teal);letter-spacing:.09em;font-weight:700}
+.switch{display:flex;flex-direction:column;gap:9px;margin:24px 0}
+.switch button{border:1px solid #ccd9d7;border-radius:9px;text-align:left;display:flex;align-items:center;gap:14px;padding:13px 18px;transition:background .15s}
+button:hover{background:#edf3ee}
+.switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button i{font-style:normal;font-weight:650;font-size:14px;color:var(--teal);background:#d9eee8;border-radius:50%;width:28px;line-height:28px;text-align:center}
+button[aria-pressed=true] i{color:var(--ink);background:#82e2ca}
+button strong{margin-left:auto;font-size:18px;font-weight:400}
+#ledger{color:var(--gray);font-size:15px;margin:9px 0}
+.meta{border-left:3px solid var(--teal);padding-left:16px;margin:28px 0;font-size:15px}
+#reason{margin-bottom:0}
+.preview{border:1px solid #dce1dd;border-radius:16px;background:white;box-shadow:0 16px 48px #12354c0b;overflow:hidden;}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:15px 6%;font-size:14px}
+#status{color:#00655c;background:#d9f2eb;padding:4px 10px;font-size:13px;border-radius:5px;font-weight:600}
+#status.warn{color:#993b21;background:#fff0e7}
+.email{padding:5% 7%}
+h2{font-size:clamp(21px,2.25vw,26px);margin:0 0 15px;line-height:1.27;letter-spacing:-.03em}
+.hero{padding:19px;background:var(--ink);color:white;display:flex;flex-direction:column;border-radius:10px;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff32;border-radius:100%;left:-104px;top:33px;box-shadow:0 0 0 15px #ffffff08,0 0 0 30px #ffffff07,0 0 0 45px #ffffff06}
+.hero:after{left:auto;right:-132px;top:-80px}
+.hero b{color:#92ead2;font-size:44px;line-height:1.12;letter-spacing:-.04em}
+.hero span{font-size:13px;color:#d8e4ec}
+dl{margin:16px 0 20px}
+dl div,.balance{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+dl div{padding:5px 0;color:#476172;font-size:15px}
+dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.total{border-top:1px solid var(--line);margin-top:8px;padding-top:11px;font-weight:700;color:var(--ink)}
+.balance{background:#f0f5f4;padding:13px 15px;border-radius:7px;font-size:15px}.balance b{font-size:21px}
+.foot{font-size:13px;color:var(--gray);margin-top:18px}
+#hold{padding:15% 9%}
+#hold i{display:inline-block;font-style:normal;color:#af4729;font-size:30px;background:#fff0e7;padding:4px 16px;border-radius:10px;margin-bottom:22px}
+#hold p{color:var(--gray)}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:15px;margin:24px 0}.switch{flex-direction:row;gap:7px;margin:16px 0}.switch button{display:block;flex:1;text-align:center;font-size:14px;padding:9px 3px}.switch i{display:block;margin:0 auto 3px}.switch strong{display:none}.meta{margin:15px 0}header{gap:3px}#ledger{font-size:14px}.bar{padding:12px 5%}.email{padding:6%}.balance{font-size:14px}.hero b{font-size:38px}}
+@media print{body{background:white}.switch button[aria-pressed=false]{display:none}.switch button[aria-pressed=true]{color:black}.hero{border:1px solid;color:black}.hero b,.hero span{color:black}.preview{break-inside:avoid}}
+</style>
+<div class="wrap">
+<header><b><em></em>会员权益 EDM　/　备用预览</b><span>课堂合成数据 · 离线演示 · 不发送邮件</span></header>
+<main>
+<section>
+<div class="kicker">网店订单积分到账</div>
+<h1>这笔积分能发通知吗？</h1>
+<p>选一笔申领，先看账本，再对照明细卡。假设会员归属、收件资格与其他发送条件都已确认。</p>
+<div class="switch" role="group" aria-label="选择模拟申领">
+<button aria-pressed="true" data-id="A"><i>A</i>申领 017<strong>→</strong></button>
+<button aria-pressed="false" data-id="B"><i>B</i>无首奖<strong>→</strong></button>
+<button aria-pressed="false" data-id="C"><i>C</i>首奖未知<strong>→</strong></button>
+</div>
+<div class="meta" aria-live="polite"><b id="label"></b><p id="ledger"></p><p id="reason"></p></div>
+<small>本页只模拟判断与展示。使用备用页可练习验收，课后仍需独立生成并修改自己的页面。</small>
+</section>
+<section class="preview" aria-live="polite">
+<div class="bar"><b>邮件明细卡</b><span id="status"></span></div>
+<div id="card" class="email" lang="en">
+<h2>Your points have arrived.</h2>
+<div class="hero"><b id="big"></b><strong>reward points</strong><span>From your order</span></div>
+<dl>
+<div><dt>Order points</dt><dd id="base"></dd></div>
+<div id="bonusRow"><dt>First claim bonus</dt><dd id="bonus"></dd></div>
+<div class="total"><dt>Total points earned</dt><dd id="total"></dd></div>
+</dl>
+<div class="balance"><span>Total available reward points</span><b id="balance"></b></div>
+<p class="foot" lang="zh-CN">分别核对本次新增与可用余额。两项均读取模拟账本快照。</p>
+</div>
+<div id="hold" hidden><i aria-hidden="true">Ⅱ</i><h2>暂缓派发，等待核实</h2><p>首奖资格或入账结果尚未确定。先请后端核对完整账本，确认后重新检查资格和去重记录。本次不生成成功邮件。</p></div>
+</section>
+</main>
+</div>
+<script>
+const cases={
+ A:{base:240,bonus:80,total:320,balance:950,ready:true,title:"申领 017 已完整入账",tip:"本次首奖为正，展示奖励行。950 是这笔入账后的可用余额。"},
+ B:{base:240,bonus:0,total:240,balance:0,ready:true,title:"已完整入账，明确无首奖",tip:"整行隐藏首奖，保留可用余额 0。这个特设样例用来检验两种零值的区别。"},
+ C:{base:240,bonus:null,total:null,balance:null,ready:false,title:"仅基础分已确认",tip:"未知不能填成 0。先暂停成功通知，不把基础分当成本次到账总额。"}
+};
+const el=id=>document.getElementById(id);
+const val=x=>x===null?"待核实":x.toLocaleString('en-US');
+function choose(id){
+ const r=cases[id];
+ document.querySelectorAll('button[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ el("label").textContent=id+"　"+r.title;
+ el("ledger").textContent="基础 "+val(r.base)+" · 首奖 "+val(r.bonus)+" · 本次到账 "+val(r.total)+" · 可用余额 "+val(r.balance);
+ el("reason").textContent=r.tip;
+ el("card").hidden=!r.ready;el("hold").hidden=r.ready;
+ el("status").textContent=r.ready?"可生成预览":"暂停通知";
+ el("status").classList.toggle('warn',!r.ready);
+ el("bonusRow").hidden=!(r.bonus>0);
+ for(const f of ["base","bonus","total","balance"])el(f).textContent=r.ready?val(r[f]):"";
+ el("big").textContent=r.ready?val(r.total):"";
+}
+document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>choose(b.dataset.id));choose("A");
+</script>
+</html>

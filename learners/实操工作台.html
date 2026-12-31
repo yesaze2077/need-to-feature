@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>实操工作台 · 会员权益 EDM</title>
+<style>
+:root{--ink:#112d40;--deep:#0b2637;--green:#007c70;--teal:#006c61;--orange:#e9603e;--paper:#f7f6f0;--edge:#d8dedc;--muted:#536776;--lite:#e3f2ec;--font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--font);font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #db694a;outline-offset:3px}button:disabled{cursor:default;opacity:.48}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+p,h1,h2,h3,ul,ol,pre{margin:0}strong{font-weight:650} [hidden]{display:none!important}svg{flex:none;display:block}
+header{background:#fffef9;border-bottom:1px solid #dce1de}
+.wrap{width:min(1200px,92%);margin:auto}
+.top,.row,.actions,.brand{display:flex;align-items:center;gap:12px}
+.top{height:80px;justify-content:space-between}
+.brand{font-size:19px;letter-spacing:-.025em;font-weight:750}
+.brand span{font-size:15px;font-weight:500;color:var(--muted);border-left:1px solid #bbc9c7;padding-left:14px;margin-left:3px;letter-spacing:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border-radius:8px;font-size:15px;line-height:1.3;min-height:42px;background:var(--green);color:white;text-decoration:none;white-space:nowrap;font-weight:600;transition:background .15s}
+.btn:hover{background:#005e56}.btn.navy{background:var(--ink)}.btn.navy:hover{background:#214b62}
+.btn.outline{border:1px solid #bdcdca;color:var(--ink);background:transparent}
+.btn.outline:hover{background:#e8eee9}
+.neutral{color:var(--muted);font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 3px}
+.neutral:hover{color:var(--ink);text-decoration:underline}
+.layout{display:grid;grid-template-columns:206px minmax(0,1fr);gap:clamp(34px,5.2vw,81px);padding:40px 0 60px;align-items:start}
+aside{position:sticky;top:26px}
+.rail-title{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.075em;margin:1px 0 22px 3px;display:flex;justify-content:space-between;gap:4px}
+.navitem{display:flex;align-items:center;width:100%;position:relative;gap:14px;margin-bottom:13px;text-align:left;min-height:63px}
+.navitem:after{content:"";position:absolute;left:18px;top:calc(50% + 23px);height:30px;width:1px;background:#c1ceca}
+.navitem:last-child:after{display:none}
+.num{width:37px;height:37px;border:1px solid #bacaca;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1.1;font-weight:600;color:var(--muted)}
+.navitem b{letter-spacing:.01em;font-weight:570;display:block;font-size:16px}
+.navitem small{color:var(--muted);display:block;font-size:13px}
+.navitem:hover b,.navitem[aria-current=step] b{color:var(--teal);font-weight:700}
+.navitem[aria-current=step] .num{color:white;border-color:var(--green);background:var(--green);box-shadow:0 0 0 4px #007c7017}
+.navitem.done:not([aria-current]) .num{border-color:#9ac7b9;background:#e0f1ea;color:var(--teal)}
+.state{margin:24px 0 0;padding:16px 4px 0 1px;border-top:1px solid #d4dcda;font-size:13px;color:var(--muted)}
+.state>strong{display:block;color:var(--teal);font-weight:600;margin-bottom:4px}.state .neutral{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+main{min-width:0}
+.lead{margin-bottom:23px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--teal);font-weight:650;font-size:14px;letter-spacing:.055em}
+.eyebrow:before{content:"";width:8px;height:8px;background:var(--orange);border-radius:50%}
+h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1.32;margin:10px 0 8px}
+h2{font-size:21px;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:17px}
+.lead p,.muted{color:var(--muted)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:white;border-radius:15px;margin-top:24px;overflow:hidden;padding:24px 3% 24px 4%;position:relative}
+.hero .question{font-size:clamp(21px,2.05vw,30px);font-weight:680;letter-spacing:-.02em;line-height:1.42;margin:10px 0}
+.hero small{color:#a2ead6;font-size:14px;letter-spacing:.04em;font-weight:600}
+.hero p{font-size:15px;color:#d9e3e7}.hero svg{width:26%;max-width:205px}
+.panel{background:white;border-radius:14px;border:1px solid var(--edge);padding:24px 28px;margin-top:18px}
+.panel>.row:first-child,.spread{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel>p{margin-top:7px}.panel>p.muted,.note,.fine{font-size:14px;color:var(--muted)}
+ul,ol{padding-left:1.45em}li+li{margin-top:5px}
+.text{font-size:15px}
+.label{display:block;font-weight:620;font-size:15px;margin:17px 0 6px}.label small{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+textarea,input[type=text],select{width:100%;font-size:15px;border:1px solid #bdcbc9;border-radius:7px;background:#fdfdfb;padding:10px 12px;display:block;line-height:1.55;resize:vertical}
+textarea:focus,input[type=text]:focus,select:focus{background:white}
+textarea::placeholder,input::placeholder{color:#6c7d85}
+textarea{min-height:72px}
+.quick{display:grid;grid-template-columns:134px 1fr;align-items:center;gap:12px;margin-top:16px}
+.quick .label{margin:0;font-size:16px}.quick b{color:var(--green);margin-right:8px}
+.hint{padding:14px 16px;margin-top:18px;background:#e7f2ed;border-left:3px solid var(--green);font-size:15px}
+.hint strong{color:var(--teal)}
+.hint.warn{background:#fff1e6;border-color:var(--orange)}.hint.warn strong{color:#91361f}
+.hint p+p{margin-top:8px}
+details{margin-top:16px}summary{font-size:15px;color:var(--teal);font-weight:600;width:fit-content}details p,details ul{margin-top:9px}
+pre{white-space:pre-wrap;font:15px/1.65 var(--font);border-left:3px solid var(--green);padding:12px 15px;background:#f2f7f5;user-select:text;word-break:break-word;margin-top:13px}
+.sample{padding:18px 22px;background:var(--ink);color:white;border-radius:12px;margin:18px 0}
+.sample .code{font-size:13px;letter-spacing:.08em;color:#a2ead6;font-weight:650;margin-bottom:13px}
+.measure{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{border-left:1px solid #ffffff38;padding-left:17px;font-size:14px;color:#e5ecef}.metric:first-child{padding:0;border:0}
+.metric b{display:block;color:white;font-size:25px;margin-top:2px;font-weight:600;line-height:1.3}
+.sample p{margin-top:14px;color:#e5ecef;font-size:14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+#saver .row{margin-top:13px;flex-wrap:wrap}
+#saver textarea{font:14px/1.6 ui-monospace,monospace;margin-top:12px;min-height:88px}
+#saver h2{margin-bottom:6px}
+.error{color:#a44124;font-size:14px;margin-top:8px}
+fieldset{border:none;padding:0;margin:15px 0 0;min-width:0}
+legend{padding:0;margin-bottom:7px;font-size:15px;font-weight:620}
+.choice{display:inline-flex;align-items:baseline;gap:7px;margin:2px 17px 2px 0;cursor:pointer;font-size:15px}
+input[type=radio]{accent-color:var(--green);margin:0;width:15px;height:15px;transform:translateY(2px)}
+.checklist{list-style:none;margin-top:14px;font-size:15px;padding:0}
+.checklist li{padding:12px 0;border-bottom:1px solid var(--edge)}
+.checklist li:last-child{border:0}
+.explain{color:var(--green);font-weight:650;font-size:14px;margin-top:16px;display:block;text-decoration:underline;text-underline-offset:4px}
+.path{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.path b{padding:7px 11px;border-radius:6px;background:var(--lite);color:var(--teal);font-size:14px}
+.panel .caption{margin-top:18px;font-size:14px;font-weight:600;color:var(--teal)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:24px}
+#notice{position:fixed;max-width:min(95%,500px);bottom:23px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;box-shadow:0 8px 38px #103b4729;padding:11px 20px;border-radius:9px;z-index:10;font-size:15px;pointer-events:none}
+.pill{display:inline-flex;padding:4px 10px;font-size:13px;color:var(--green);border:1px solid #b5d2c9;border-radius:6px}
+#recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin-top:12px}
+#recap button{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--edge);padding:9px 2px;font-weight:600;font-size:15px}
+#recap button span{font-size:14px;font-weight:400;color:var(--teal)}
+@media(max-width:960px){.layout{grid-template-columns:163px minmax(0,1fr);gap:26px}.quick{grid-template-columns:1fr;gap:5px}.hero svg{width:20%}.metric{padding-left:12px}.panel{padding:21px}.brand span{font-size:14px}}
+@media(max-width:770px){.wrap{width:91%}.layout{display:block;padding:15px 0 45px}.top{height:68px}.brand{font-size:17px;gap:7px}.brand span{display:none}.top .btn{font-size:14px;padding:8px 11px;min-height:37px}.top svg{width:28px}.top button svg,.top a svg{display:none}.actions{gap:6px}.layout{position:relative;padding-bottom:170px}.rail-title{display:none}aside{position:static}nav{display:flex;gap:4px;border-bottom:1px solid #d4dcda;margin:0 0 22px;justify-content:space-between}.navitem{display:block;width:auto;text-align:center;margin-bottom:7px;flex:1}.navitem:after,.navitem small{display:none}.num{margin:0 auto 7px;font-size:12px;width:28px;height:28px}.navitem b{font-size:13px}.state{position:absolute;bottom:15px;left:0;width:100%;padding:11px 0 0}.hero{padding:21px}.hero svg{display:none}.panel{padding:19px}.fields{grid-template-columns:1fr}.label small{display:block;margin:3px 0 0}.measure{grid-template-columns:1fr 1fr;gap:16px}.metric:nth-child(3){padding:0;border:0}.sample{padding:17px}.lead{margin-bottom:17px}.btn{font-size:14px}#recap{grid-template-columns:1fr}.choice{margin-right:12px}.lead p{font-size:15px}.hero .question{font-size:clamp(18px,5.2vw,21px)}.navitem .long{display:none}.navitem b{white-space:nowrap;letter-spacing:0}.navitem{min-height:58px}#notice{width:max-content;max-width:90%;font-size:14px}}
+@media(max-width:420px){.wrap{width:93%}.top{gap:6px}.brand{font-size:15px}.top .btn{font-size:13px;padding:7px 8px}.navitem b{font-size:clamp(11px,3.1vw,12px)}.hero{padding:18px}.panel{padding:17px 15px}.btn{padding:10px 13px}h1{font-size:26px}h2{font-size:19px}.hero .question{font-size:21px}.measure .metric{font-size:13px}.top svg{width:23px}}
+</style>
+<header>
+<div class="wrap top">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#e9603e"/><path d="M2 31L30 3" stroke="#112d40" stroke-width="4"/><path d="M13 34L34 13V34Z" fill="#007c70"/></svg>实操工作台<span>会员权益 EDM</span></div>
+<div class="actions">
+<a class="btn outline" id="fallback" href="备用预览.html" target="_blank" rel="noopener">备用预览 <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3H13V12" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+<button class="btn navy" id="export"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2V12M5 8L9 12L13 8M2 12V16H16V12" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>导出记录</button>
+</div>
+</div>
+</header>
+<div class="wrap layout">
+<aside>
+<div class="rail-title">课后加练 <span>自定进度</span></div>
+<nav id="nav" aria-label="课堂步骤"></nav>
+<div class="state"><strong id="saved">本地练习 · 仅用虚构数据</strong><p>填写内容仅存于本机浏览器，粘贴的代码不缓存。共享电脑用完请导出并清空。</p><button class="neutral" id="clear">清空本机练习</button></div>
+</aside>
+<main>
+<form autocomplete="off" id="book">
+<section data-title="拆需求" data-time="0–20" data-heading="从一句用户提问开始" data-intro="沿用课件里的申领 017，练习借助 AI 做一张积分明细卡。以下六步为课后选做，时间可自行安排。">
+<div class="hero">
+<div><small>课后加练　/　网店订单积分申领 017</small>
+<div class="question">“我上次申领的那笔，到底加了多少分？”</div>
+<p>会员提交订单申请积分，审核已通过。<br>我们还不知道账本是否完成入账。</p></div>
+<svg viewBox="0 0 210 151" role="img" aria-label="信封中露出一张积分通知卡">
+<g transform="translate(8 0) rotate(-6 96 77)">
+<path d="M13 65L95 4L179 65V132H13Z" fill="#31a590"/>
+<rect x="33" y="17" width="126" height="101" rx="8" fill="#fffdf4"/>
+<circle cx="60" cy="45" r="12" fill="#e9603e"/>
+<path d="M54 45H66M60 39V51" stroke="#fff" stroke-width="3"/>
+<path d="M83 40H140M83 51H125M50 70H140" stroke="#1b4452" stroke-width="5" stroke-linecap="round"/>
+<path d="M13 65L95 104L179 65V129Q179 138 170 138H22Q13 138 13 129Z" fill="#8de0c5"/>
+<path d="M13 132L89 91Q95 87 101 91L179 132Q178 138 170 138H22Q14 138 13 132" fill="#5cc8ac"/>
+</g>
+<path d="M190 14V36M179 25H201" stroke="#f7be88" stroke-width="4"/>
+</svg>
+</div>
+<div class="panel">
+<div class="row"><h2>把需求拆成点、线、面</h2><span class="pill">每项写一句</span></div>
+<div class="quick"><label class="label" for="point"><b>点</b> 用户问题</label><input id="point" data-field="点 · 谁遇到什么问题" type="text" placeholder="谁在什么时刻需要知道什么？"></div>
+<div class="quick"><label class="label" for="line"><b>线</b> 用户旅程</label><input id="line" data-field="线 · 起点、分支、终点" type="text" placeholder="从提交到查到积分，在哪一步可能中断？"></div>
+<div class="quick"><label class="label" for="face"><b>面</b> 关键格</label><input id="face" data-field="面 · 依据、资源与责任人" type="text" placeholder="哪个触点 × 哪个面？要谁交付什么？"></div>
+<details><summary>我写好了，看看讲师如何拆</summary>
+<div class="hint"><p><strong>点</strong>　会员想确认到账时间、本次新增和可用余额。先核对同类咨询及对应的申领记录，判断问题是否反复出现。</p><p><strong>线</strong>　提交申领 → 收到到账邮件 → 点击查看积分 → 登录账户（如需） → 核对积分明细。已登录直达明细，未完整入账时暂缓通知。</p><p><strong>面</strong>　运营定通知策略与文案，产品确认点击去向，后端核对账本、渠道资格与重复记录，前端负责正式模板。验证人员按同一笔申领追到用户看到的结果。</p></div></details>
+</div>
+<div class="panel">
+<div class="row"><h2>用矩阵向 AI 提问</h2><button type="button" class="btn outline" data-copy="prompt0">复制指令</button></div>
+<pre id="prompt0">课堂模拟。会员申领网店订单积分，审核通过后想知道积分是否到账。请像产品经理一样，先只问我一个会改变发信判断的关键问题，等我回答。再按用户旅程把提交申领、收到到账邮件、点击查看积分、登录账户（如需）、核对积分明细排成列，以策略、内容、产品、数据、技术为行。交叉处写动作，说明已登录分支。从“登录账户 × 产品”拆出交付物、依赖、接收人和反例。写出一条可以直接测试的验收条件。未知信息标为待确认。</pre>
+<p class="note">只把虚构场景复制到常用 AI 对话工具。不要粘贴内部文件、真实订单、会员资料、邮箱、账号或密钥。</p>
+</div>
+</section>
+<section data-title="制作 A" data-time="20–28" data-heading="用 AI 做第一版积分明细卡" data-intro="只处理一次已完整入账的申领。先写预期，再让 AI 制作页面。下面的数字全部来自虚构账本。">
+<div class="sample">
+<div class="code">A　/　申领 017 有首奖　·　完整入账</div>
+<div class="measure"><div class="metric">订单基础积分<b>240</b></div><div class="metric">首次申领奖励<b>80</b></div><div class="metric">本次到账<b>320</b></div><div class="metric">可用余额<b>950</b></div></div>
+</div>
+<label class="label" for="expectA">你准备用哪两个数字检查页面？</label>
+<input id="expectA" data-field="A · 我的预期" type="text" placeholder="先写下要核对的字段和数字">
+<div class="panel">
+<div class="row"><h2>复制到新的 AI 对话</h2><button type="button" class="btn" data-copy="promptA">复制指令</button></div>
+<pre id="promptA">请制作一个可以在浏览器离线打开的单文件 HTML，预览会员网店订单积分到账邮件中的积分明细卡。只显示课堂模拟数据，不联网、不发邮件，不用外部资源或库。
+样例 A（申领 017）已完整入账。基础积分 240，首奖 80，本次到账 320，可用余额 950。逐项读取这些值，不按订单金额计算。突出本次到账，单独展示可用余额，四位数加千分位。明细行用英文 Order points、First claim bonus、Total points earned，余额叫 Total available reward points。中文标明课堂预览。手机和电脑都能看清。
+只返回从 &lt;!doctype html&gt; 到 &lt;/html&gt; 的完整代码，放在一个代码块内。</pre>
+<p class="note">只发送这些虚构信息。不要上传内部材料、真实订单、会员明细、账号或密钥。</p>
+</div>
+<div class="saver-slot"></div>
+<div class="panel">
+<h2>第一版能打开吗？</h2>
+<fieldset data-field="A · 制作方式" id="route"><legend>选实际完成的方式</legend>
+<label class="choice"><input type="radio" name="route" value="本人生成并打开">本人生成并打开</label>
+<label class="choice"><input type="radio" name="route" value="使用备用页，待独立补做">使用备用页，待独立补做</label>
+<label class="choice"><input type="radio" name="route" value="未能打开">未能打开</label></fieldset>
+<label class="label" for="seenA">实际看到什么？</label>
+<input id="seenA" data-field="A · 实测" type="text" placeholder="写下到账、余额和首奖行的实测结果">
+<p class="fine">如果暂时没打开，点页面顶端的「备用预览」选 A，先跟上验收环节。</p>
+</div>
+</section>
+<section data-title="修改 B" data-time="28–35" data-heading="加一条需求，再看两个零" data-intro="沿用上一轮 AI 对话。新增一笔明确没有首奖的申领，检查改动是否影响之前的样例。">
+<div class="sample">
+<div class="code">B　/　明确无首奖　·　完整入账</div>
+<div class="measure"><div class="metric">订单基础积分<b>240</b></div><div class="metric">首次申领奖励<b>0</b></div><div class="metric">本次到账<b>240</b></div><div class="metric">可用余额<b>0</b></div></div>
+<p>这是专门构造的零值测试。余额来自独立快照，不根据本次新增推算。</p></div>
+<label class="label" for="expectB">哪些信息应当隐藏，哪些必须保留？</label>
+<input id="expectB" data-field="B · 我的预期" type="text" placeholder="先分别判断首奖和余额，再展开修改指令">
+<details class="panel"><summary>展开需求变更，复制到上轮对话</summary>
+<pre id="promptB">请保留样例 A，新增 A、B 两个切换按钮。样例 B 已确认本次无首奖，基础积分 240，首奖 0，本次到账 240，可用余额 0。
+首奖为正才显示 First claim bonus，B 隐藏这一整行。保留真实可用余额 0。所有积分均读样例值。切回 A 时要恢复首奖行与原有数字。仅使用页面内的样式、数据和脚本，不联网，不发信。
+只返回修改后的完整单文件 HTML，放在一个代码块内，不要只给局部代码。</pre>
+<div class="row" style="margin-top:12px"><button type="button" data-copy="promptB" class="btn">复制修改指令</button></div></details>
+<div class="saver-slot"></div>
+<div class="panel">
+<h2>按 A → B → A 复测</h2>
+<fieldset data-field="B · 修改方式" id="routeB"><legend>你用的是哪一版？</legend>
+<label class="choice"><input type="radio" name="routeB" value="本人修改并重开">本人修改并重开</label>
+<label class="choice"><input type="radio" name="routeB" value="使用备用页，待独立补做">使用备用页，待独立补做</label>
+<label class="choice"><input type="radio" name="routeB" value="未能打开">未能打开</label>
+</fieldset>
+<div class="fields">
+<div><label class="label" for="seenB">切到 B</label><input id="seenB" data-field="B · 实测" type="text" placeholder="奖励行、可用余额、本次到账"></div>
+<div><label class="label" for="seenAgain">切回 A</label><input id="seenAgain" data-field="A · 回归复测" type="text" placeholder="原有数字和首奖行恢复了吗？"></div></div>
+<details><summary>结果不对，怎样让 AI 修？</summary><div class="hint">告诉 AI 你选了哪一笔、实际看到什么、预期看到什么，并要求返回完整 HTML。重新保存并打开修改版，再把 A、B 和切回 A 全跑一遍。</div></details></div>
+</section>
+<section data-title="评审 C" data-time="35–47" data-heading="这份需求能交给研发吗？" data-intro="两人一组。运营先说明什么时候发，研发追问字段和异常。把达成的一致意见写进一页需求文档（PRD）。">
+<div class="panel">
+<h2>C　/　审核通过，首奖尚未核实</h2>
+<p>基础积分 240 已记账。首奖是否应发、是否已入账均未确认，最终到账总额也未知。其他收件条件假设已满足。</p>
+<fieldset data-field="C · 派发决策" id="decision"><legend>现在如何处理这封成功通知？</legend>
+<label class="choice"><input type="radio" name="decision" value="按 240 发送">按 240 发送</label>
+<label class="choice"><input type="radio" name="decision" value="暂停并核实">暂停并核实</label>
+<label class="choice"><input type="radio" name="decision" value="按 320 发送">按 320 发送</label></fieldset>
+<label for="why" class="label">你还需要谁提供哪份证据？</label><input id="why" data-field="C · 判断依据" type="text" placeholder="说明判断和下一步动作">
+<button type="button" class="explain" data-answer="answerC" data-check="decision,why">答完查看评审依据</button>
+<div hidden class="hint" id="answerC"><p><strong>暂停并核实。</strong> B 的首奖已经确定为零，C 的首奖结果仍未知。由后端核对账本的适用奖励和完整入账结果，确认后再检查收件资格、去重与派发条件。</p><p>同一店铺、同一通知类型、同一笔申领重复回调时，只允许一次成功通知。受理结果不明时先对账。若会员已退订，按本例设定不发这封邮件，已获得的权益不受影响。</p></div>
+</div>
+<div class="panel" id="prd">
+<div class="row"><h2>一页 PRD · 积分到账通知</h2><button class="btn outline" type="button" id="downloadPrd">下载一页需求</button></div>
+<p class="muted">先带入点线面，分别写清 R1 完整入账、R2 收件与防重、R3 内容展示、R4 登录后查到本人明细。未知项写清由谁确认。</p>
+<details><summary>带入第一步的笔记</summary><p class="note">只填入当前空白项，保留已经写好的答案。</p><button type="button" id="prefill" class="btn outline" style="margin-top:8px">填入点、线、面</button></details>
+<label class="label" for="purpose">1　用户与目标</label>
+<input id="purpose" data-field="需求 · 用户与目标" type="text" placeholder="谁在什么场景需要得到什么结果？">
+<label class="label" for="flow">2　用户旅程与终点</label>
+<input id="flow" data-field="需求 · 用户旅程与终点" type="text" placeholder="用户如何从申领走到核对余额？登录后去哪？">
+<div class="fields">
+<div><label class="label" for="eligibility">3　触发和不发送条件</label><textarea id="eligibility" data-field="需求 · 触发与排除" rows="3" placeholder="何时首次发？未完整入账、退订、重复回调怎么处理？"></textarea></div>
+<div><label class="label" for="fields">4　字段和展示</label><textarea id="fields" data-field="需求 · 字段与展示" rows="3" placeholder="数字从哪里来？首奖和余额的零值分别怎么办？"></textarea></div>
+<div><label class="label" for="scope">5　交付范围和分工</label><textarea id="scope" data-field="需求 · 交付范围与分工" rows="3" placeholder="从触点 × 面出发，谁负责交给谁什么？"></textarea></div>
+<div><label class="label" for="schedule">6　排期和联调依赖</label><textarea id="schedule" data-field="需求 · 排期和联调依赖" rows="3" placeholder="谁先确认哪项前提？何时能约联调？写明待决策项。"></textarea></div>
+</div>
+<label class="label" for="accept">7　业务验收条件</label>
+<textarea id="accept" data-field="需求 · 业务验收条件" rows="3" placeholder="数字对得上吗？两种登录状态都能查到本人申领 017 吗？同伴举了什么反例？"></textarea>
+</div>
+</section>
+<section data-title="交叉验收" data-time="47–55" data-heading="用同伴的需求验收一次" data-intro="互换一页需求。只看文字和本地页面，能否独立判断每个结果？把判断、证据和需要修改的地方留给对方。">
+<div class="panel"><h2>先查本地预览与规则</h2>
+<p class="note">任选同伴页面或备用预览。C、D 用需求推演。E、F 要求点击后能查到本人申领 017 新增 320 分。单看本地预览，登录和实收都应选“未验证”。</p>
+<div id="audit"></div>
+<label class="label" for="repair">发现的问题和复测结论</label>
+<textarea id="repair" data-field="互评 · 发现、修订与复测" rows="2" placeholder="遇到什么差异？谁来修？再次测试后怎样？未重测就写待复测。"></textarea>
+</div>
+<div class="panel">
+<h2>再查一笔模拟发送记录</h2>
+<div class="path"><b>账本已完成</b>→<b>平台已受理</b>→<b>已进自动流</b>→<b>平台显示已发送</b></div>
+<p class="note">这是课件 2.8 之前的一次模拟检查。你手头只有平台记录，还没拿到测试邮箱的回执。</p>
+<fieldset data-field="链路 · 整体结论" id="status"><legend>能否确认用户已收到邮件，且登录后能查看这笔积分？</legend>
+<label class="choice"><input type="radio" name="status" value="通过">通过</label>
+<label class="choice"><input type="radio" name="status" value="未通过">未通过</label>
+<label class="choice"><input type="radio" name="status" value="未验证">未验证</label></fieldset>
+<label class="label" for="missing">还需要哪些证据？</label><input id="missing" data-field="链路 · 证据与下一步" type="text" placeholder="写明要找谁核对哪段记录">
+<button type="button" class="explain" data-answer="answerEvidence" data-check="status,missing">答完查看验收依据</button>
+<div hidden class="hint" id="answerEvidence"><strong>后两项未验证。</strong> 当前证据只到平台发送。需要授权测试邮箱的实际收件、内容与链接，以及点击后登录并进入正确会员积分页的结果。缺少证据也不能断言邮件发送失败。真实项目中，先在授权小范围验证，发现错发或重复发送时先暂停、核查并按预案回退。</div>
+</div>
+</section>
+<section data-title="迁移与导出" data-time="55–60" data-heading="换一种权益，再做一次判断" data-intro="暂时离开积分到账案例。先自己回答这道升级礼问题，再对照参考规则。">
+<div class="panel">
+<h2>同一次升级，两张可用券</h2>
+<p>新等级已生效，本批次结算完成。两张不同的券已经发到会员钱包且都可用，收件条件已满足。</p>
+<div class="fields">
+<div><label class="label" for="mails">发几封邮件？</label><select id="mails" data-field="迁移 · 邮件数"><option value="">选择邮件数</option><option>0 封</option><option>1 封</option><option>2 封</option></select></div>
+<div><label class="label" for="coupons">一封里展示几张券？</label><select id="coupons" data-field="迁移 · 单封券数"><option value="">选择券数</option><option>0 张</option><option>1 张</option><option>2 张</option></select></div>
+</div>
+<label class="label" for="transfer">说明理由。相同批次重复回调怎么办？</label><input id="transfer" data-field="迁移 · 解释与重复处理" type="text" placeholder="用一句话说清去重和展示依据">
+<button type="button" class="explain" data-answer="answerGift" data-check="mails,coupons,transfer">提交判断并查看讲解</button>
+<div class="hint" id="answerGift" hidden><strong>一封邮件，逐张展示两张券。</strong> 这次同店铺、同类型、同一升级礼结算批次只触发一次通知，重复回调不再发送。按本批实际可用券逐张核对门槛、券码与期限，不能根据升了几级猜测券数。</div>
+</div>
+<div class="panel">
+<h2>带走你的实操记录</h2>
+<p class="muted">点击任一环节返回补写。数字只统计填写进度，正确性和是否独立完成由你和同伴核实。</p>
+<div id="recap"></div>
+<p id="todo" class="hint"></p>
+<div class="row spread" style="margin-top:18px"><button type="button" class="btn" id="finalExport">导出记录</button><span class="fine">Markdown 文本，可用记事本打开</span></div>
+<p class="note">请一并保留自己生成的 HTML 文件。记录不包含网页代码，未填写项会保留标记。</p>
+</div>
+</section>
+</form>
+<footer>
+<button class="neutral" id="prev">← 上一步</button>
+<button class="btn" id="next"></button>
+</footer>
+</main></div>
+<div class="panel" id="saver" hidden>
+<h2>拿到网页代码以后</h2>
+<ol class="text"><li>复制 AI 返回的完整 HTML 代码，粘贴到下方。若已拿到 HTML 文件，可直接下载文件。</li><li>点击「保存为 HTML」，在浏览器下载列表中找到文件，核对来源后双击打开。</li><li>只打开可信的离线示例。遇到登录、联网或授权要求就关闭，改用「备用预览」。</li></ol>
+<label class="label" for="code">粘贴完整网页代码 <small>工作台不会执行、缓存或上传粘贴内容</small></label>
+<textarea id="code" rows="3" placeholder="从 &lt;!doctype html&gt; 到 &lt;/html&gt;，包含整段代码" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="none"></textarea>
+<div class="row"><button class="btn" id="build" type="button">保存为 HTML</button><span id="suggest" class="note"></span></div>
+<p class="error" id="message" role="status"></p>
+</div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), query=(q,t=document)=>Array.from(t.querySelectorAll(q));
+const sections=query('#book > section'), key='edm-classroom-practice/matrix-017', nav=$('nav'), btns=[];
+const tests=['A · 有首奖，切回后原样恢复','B · 已确认无首奖，余额为零','C · 首奖结果未知','D · 同一申领重复回调','E · R4 未登录时点击再登录','F · R4 已登录时直接点击'];
+for(const [index,task] of tests.entries()){
+ const box=document.createElement('div');
+ box.className='fields';
+ const t='test'+index,s='evidence'+index;
+ box.innerHTML='<div><label class="label" for="'+t+'">'+task+'</label><select id="'+t+'" data-field="'+task+'"><option value="">选择验收结论</option><option>通过</option><option>未通过</option><option>未验证</option></select></div><div><label class="label" for="'+s+'">依据或差异</label><input id="'+s+'" data-field="'+task[0]+' · 证据" type="text" placeholder="写下预期、观察或缺失的规则"></div>';
+ $('audit').appendChild(box);
+}
+const all=query('[data-field]');
+const fields=(el)=>query('[data-field]',el);
+const get=el=>(el.tagName==='FIELDSET'?el.querySelector('input:checked')?.value:el.value)?.trim()||'';
+let index=0,noticeTimer;
+function notice(text){const box=$('notice');box.textContent=text;box.hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>box.hidden=true,3000)}
+function restore(){
+ try{
+ const saved=JSON.parse(localStorage.getItem(key)||'{}');
+ for(const el of all){
+ const value=saved[el.id];
+ if(typeof value!=='string')continue;
+ if(el.tagName==='FIELDSET')query('input',el).forEach(x=>x.checked=x.value===value);
+ else el.value=value;
+ }
+ if(Number.isInteger(saved.index)&&sections[saved.index])index=saved.index;
+ }catch(e){$('saved').textContent='请导出记录以保留练习'}
+}
+function save(){
+ const data={index};
+ for(const field of all)data[field.id]=field.tagName==='FIELDSET'?get(field):field.value;
+ try{localStorage.setItem(key,JSON.stringify(data));$('saved').textContent='已在本机保存进度'}
+ catch(e){$('saved').textContent='浏览器未保存，请导出记录'}
+}
+function progress(){
+ $('recap').replaceChildren();
+ sections.forEach((sec,i)=>{
+ const group=fields(sec),filled=group.filter(x=>get(x)).length;
+ btns[i].classList.toggle('done',!!filled&&filled===group.length);
+ const r=document.createElement('button');r.type='button';r.innerHTML=sec.dataset.title+'<span>'+filled+' / '+group.length+' 项　↗</span>';r.onclick=()=>show(i);$('recap').appendChild(r);
+ });
+ const solo=get($('route'))==='本人生成并打开'&&get($('routeB'))==='本人修改并重开';
+ $('todo').textContent=solo?'已记录本人制作与修改。课后请保留可重新打开的页面和对应复测记录。':'独立制作尚待补验。若本次使用了备用预览，课后请独立完成 A、B 两版并再次复测。';
+}
+sections.forEach((sec,i)=>{
+ const {title,time,heading,intro}=sec.dataset;
+ const btn=document.createElement('button');
+ btn.setAttribute('aria-label',title+'，'+time+' 分钟');btn.className='navitem';btn.innerHTML='<span class="num">0'+(i+1)+'</span><span><b>'+title.replace('与','<span class="long">与</span>')+'</b><small>'+time+' 分钟</small></span>';btn.onclick=()=>show(i);nav.appendChild(btn);btns.push(btn);
+ const top=document.createElement('div');top.className='lead';top.innerHTML='<div class="eyebrow">第 '+(i+1)+' 步　/　'+time+' 分钟</div><h1 tabindex="-1">'+heading+'</h1><p>'+intro+'</p>';sec.prepend(top);
+});
+function show(i,initial=false){
+ if(i<0||i>=sections.length)return;
+ index=i;
+ $('notice').hidden=true;
+ sections.forEach((s,n)=>{s.hidden=n!==i;if(i===n)btns[n].setAttribute('aria-current','step');else btns[n].removeAttribute('aria-current')});
+ const slot=sections[i].querySelector('.saver-slot');
+ $('saver').hidden=!slot;
+ if(slot){slot.appendChild($('saver'));$('suggest').textContent='文件名　'+nameHTML()}
+ $('code').value='';$('message').textContent='';
+ $('prev').disabled=i===0;
+ $('next').textContent=i===sections.length-1?'回到第一步 ↑':'下一步 · '+sections[i+1].dataset.title+' →';
+ progress();document.title=sections[i].dataset.title+' · 会员权益 EDM 实操工作台';
+ if(!initial){save();window.scrollTo(0,0);sections[i].querySelector('h1').focus({preventScroll:true})}
+}
+function nameHTML(){return index===1?'积分预览-A.html':'积分预览-AB.html'}
+$('book').onsubmit=e=>e.preventDefault();
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show((index+1)%sections.length);
+$('book').oninput=e=>{
+ if(e.target.id==='code')return;
+ if(e.target.matches('[data-field], input[type=radio]')){progress();save()}
+};
+$('clear').onclick=()=>{
+ if(!confirm('清空本机的练习答案和进度？操作无法撤回。请先导出要保留的记录。'))return;
+ $('book').reset();query('details').forEach(d=>d.open=false);query('[data-answer]').forEach(b=>{$(b.dataset.answer).hidden=true;b.setAttribute('aria-expanded','false')});
+ show(0);try{localStorage.removeItem(key);$('saved').textContent='已清空本机练习'}catch(e){$('saved').textContent='当前页面已清空，请核对浏览器存储设置'}
+};
+$('prefill').onclick=()=>{
+ let fills=0;
+ for(const [a,b] of [['point','purpose'],['line','flow'],['face','scope']])if(get($(a))&&!get($(b))){$(b).value=get($(a));fills++}
+ save();progress();notice(fills?'已带入 '+fills+' 项，请补全规则与分工':'没有可带入的空白项，检查第一步笔记或直接填写。');
+};
+for(const btn of query('button[data-copy]'))btn.onclick=async()=>{
+ const target=$(btn.dataset.copy);
+ try{await navigator.clipboard.writeText(target.textContent);notice('指令已复制，请粘贴到 AI 对话。')}
+ catch(e){const range=document.createRange();range.selectNodeContents(target);const s=window.getSelection();s.removeAllRanges();s.addRange(range);notice('已选中文字，请按 ⌘C 或 Ctrl+C 复制。')}
+};
+for(const btn of query('button[data-answer]')){
+ const answer=$(btn.dataset.answer);
+ btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',answer.id);
+ btn.onclick=()=>{
+ if(answer.hidden){
+ const missing=btn.dataset.check.split(',').map($).find(el=>!get(el));
+ if(missing){notice('请先完成自己的判断和说明。');(missing.querySelector('input')||missing).focus();return}
+ }
+ answer.hidden=!answer.hidden;btn.setAttribute('aria-expanded',String(!answer.hidden));
+ if(!answer.hidden)answer.scrollIntoView({block:'nearest'});
+ };
+}
+function download(text,type,name){
+ const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$('build').onclick=()=>{
+ let source=$('code').value.trim();
+ const msg=$('message');
+ if(!source){msg.textContent='请先把 AI 返回的整段网页代码粘贴进上方输入框。';return}
+ source=source.replace(/^\x60{3}(?:html)?\s*/i,'').replace(/\s*\x60{3}$/i,'').trim();
+ if(!/^(?:<!doctype\s+html\s*>\s*)?<html(?:\s[^>]*)?>/i.test(source)||!/<\/html>\s*$/i.test(source)||!/<body\b/i.test(source)){
+ msg.textContent='代码可能不完整。请 AI 只返回从 <!doctype html> 到 </html> 的完整网页，再复制代码块。';return}
+ const guard='<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; form-action \'none\'; base-uri \'none\'">';
+ if(/<\s*(?:iframe|frame|object|embed|base|form)\b|<meta\b[^>]*http-equiv\s*=\s*["']?refresh|<script\b[^>]*\ssrc\s*=|(?:href|src|action)\s*=\s*["']?\s*(?:https?:|\/\/)|\b(?:fetch|XMLHttpRequest|WebSocket|sendBeacon|window\.open)\s*\(/i.test(source)){
+ msg.textContent='检测到外部资源或与预览无关的操作。请 AI 移除联网请求、外链、跳转和表单，只保留本地展示与切换。';return}
+ source=source.replace(/<html(?:\s[^>]*)?>/i,x=>x+guard);
+ download(source,'text/html;charset=utf-8',nameHTML());msg.textContent='';notice('已请求下载，请在下载列表核对文件后手动打开。');
+};
+const safeMd=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[\\\[\]\x60*_!|]/g,'\\$&').replace(/\r?\n/g,'\n    ');
+function exportWork(onlyPrd){
+ const lines=['# '+(onlyPrd?'一页需求 · 订单积分到账通知':'会员权益 EDM · 实操记录'),'','课堂模拟数据。填写状态来自学员自述，未实际派发邮件。',''];
+ function write(group){for(const el of group)lines.push('- **'+el.dataset.field+'**　'+(get(el)?safeMd(get(el)):'（未填写）'));lines.push('')}
+ if(onlyPrd)write(fields($('prd')));
+ else {
+ lines.push('样例 A · 申领 017　基础 240，首奖 80，本次到账 320，可用 950。','样例 B　基础 240，已确认无首奖，本次到账 240，可用 0。','样例 C　基础 240，首奖结果未知。','样例 D　同一笔申领重复回调。','模拟记录　账本已完成 → 平台已受理 → 已进自动流 → 平台显示已发送。','迁移题　同一升级礼批次已结算，两张有效券在钱包可用。','');
+ sections.forEach((sec,i)=>{lines.push('## 0'+(i+1)+'　'+sec.dataset.title,'');write(fields(sec))});
+ lines.push($('todo').textContent);
+ }
+ download('\ufeff'+lines.join('\n')+'\n','text/markdown;charset=utf-8',onlyPrd?'积分到账-一页需求.md':'会员权益EDM-实操记录.md');
+ notice('已请求导出，请在浏览器下载列表查看。')
+}
+$('downloadPrd').onclick=()=>exportWork(true);$('export').onclick=$('finalExport').onclick=()=>exportWork(false);
+restore();show(index,true);
+// Backup is bundled so the exercise also works when learners receive this file alone.
+const backupBytes=Uint8Array.from(atob('PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9InpoLUNOIj4KPG1ldGEgY2hhcnNldD0idXRmLTgiPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEiPgo8bWV0YSBodHRwLWVxdWl2PSJDb250ZW50LVNlY3VyaXR5LVBvbGljeSIgY29udGVudD0iZGVmYXVsdC1zcmMgJ25vbmUnOyBzdHlsZS1zcmMgJ3Vuc2FmZS1pbmxpbmUnOyBzY3JpcHQtc3JjICd1bnNhZmUtaW5saW5lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSciPgo8dGl0bGU+5aSH55So6aKE6KeIIMK3IOiuouWNleenr+WIhuWIsOi0pumAmuefpTwvdGl0bGU+CjxzdHlsZT4KOnJvb3R7LS1pbms6IzExMmQ0MDstLXRlYWw6IzAwN2M3MDstLWNvcmFsOiNlOTYwM2U7LS1saW5lOiNkOWUwZGY7LS1ncmF5OiM1MDY2NzR9Cip7Ym94LXNpemluZzpib3JkZXItYm94fQpib2R5e21hcmdpbjowO2NvbG9yOnZhcigtLWluayk7YmFja2dyb3VuZDojZjdmNmYwO2ZvbnQ6MTZweC8xLjY1IC1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LCJQaW5nRmFuZyBTQyIsIk1pY3Jvc29mdCBZYUhlaSIsc2Fucy1zZXJpZn0KYnV0dG9ue2ZvbnQ6aW5oZXJpdDtjdXJzb3I6cG9pbnRlcjtib3JkZXI6bm9uZTtiYWNrZ3JvdW5kOm5vbmU7Y29sb3I6aW5oZXJpdH0KYnV0dG9uOmZvY3VzLXZpc2libGV7b3V0bGluZTozcHggc29saWQgdmFyKC0tY29yYWwpO291dGxpbmUtb2Zmc2V0OjNweH0KW2hpZGRlbl17ZGlzcGxheTpub25lIWltcG9ydGFudH0KLndyYXB7d2lkdGg6bWluKDEwNjBweCw5MSUpO21hcmdpbjphdXRvfQpoZWFkZXJ7cGFkZGluZzoyMXB4IDA7Ym9yZGVyLWJvdHRvbToxcHggc29saWQgI2NiZDZkNjtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxMnB4O2ZsZXgtd3JhcDp3cmFwO2ZvbnQtc2l6ZToxNHB4fQpoZWFkZXIgYntmb250LXNpemU6MTZweDtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMnB4fWhlYWRlciBlbXtiYWNrZ3JvdW5kOnZhcigtLWNvcmFsKTt3aWR0aDoxMnB4O2hlaWdodDoxMnB4O2Rpc3BsYXk6aW5saW5lLWJsb2NrO2JvcmRlci1yYWRpdXM6NTAlfQpoZWFkZXIgc3BhbixzbWFsbHtjb2xvcjp2YXIoLS1ncmF5KX0KbWFpbntkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmciAxLjFmcjtnYXA6NyU7YWxpZ24taXRlbXM6c3RhcnQ7bWFyZ2luOmNsYW1wKDMycHgsNnZoLDc0cHgpIDAgNDhweH0KaDF7Zm9udC1zaXplOmNsYW1wKDMwcHgsM3Z3LDQwcHgpO2xpbmUtaGVpZ2h0OjEuMjU7bWFyZ2luOjEycHggMCAxNXB4O2xldHRlci1zcGFjaW5nOi0uMDI1ZW19CnB7bWFyZ2luOjEwcHggMH0gLmtpY2tlcntmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS10ZWFsKTtsZXR0ZXItc3BhY2luZzouMDllbTtmb250LXdlaWdodDo3MDB9Ci5zd2l0Y2h7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtnYXA6OXB4O21hcmdpbjoyNHB4IDB9Ci5zd2l0Y2ggYnV0dG9ue2JvcmRlcjoxcHggc29saWQgI2NjZDlkNztib3JkZXItcmFkaXVzOjlweDt0ZXh0LWFsaWduOmxlZnQ7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTRweDtwYWRkaW5nOjEzcHggMThweDt0cmFuc2l0aW9uOmJhY2tncm91bmQgLjE1c30KYnV0dG9uOmhvdmVye2JhY2tncm91bmQ6I2VkZjNlZX0KLnN3aXRjaCBidXR0b25bYXJpYS1wcmVzc2VkPXRydWVde2JhY2tncm91bmQ6dmFyKC0taW5rKTtjb2xvcjp3aGl0ZTtib3JkZXItY29sb3I6dmFyKC0taW5rKX0KYnV0dG9uIGl7Zm9udC1zdHlsZTpub3JtYWw7Zm9udC13ZWlnaHQ6NjUwO2ZvbnQtc2l6ZToxNHB4O2NvbG9yOnZhcigtLXRlYWwpO2JhY2tncm91bmQ6I2Q5ZWVlODtib3JkZXItcmFkaXVzOjUwJTt3aWR0aDoyOHB4O2xpbmUtaGVpZ2h0OjI4cHg7dGV4dC1hbGlnbjpjZW50ZXJ9CmJ1dHRvblthcmlhLXByZXNzZWQ9dHJ1ZV0gaXtjb2xvcjp2YXIoLS1pbmspO2JhY2tncm91bmQ6IzgyZTJjYX0KYnV0dG9uIHN0cm9uZ3ttYXJnaW4tbGVmdDphdXRvO2ZvbnQtc2l6ZToxOHB4O2ZvbnQtd2VpZ2h0OjQwMH0KI2xlZGdlcntjb2xvcjp2YXIoLS1ncmF5KTtmb250LXNpemU6MTVweDttYXJnaW46OXB4IDB9Ci5tZXRhe2JvcmRlci1sZWZ0OjNweCBzb2xpZCB2YXIoLS10ZWFsKTtwYWRkaW5nLWxlZnQ6MTZweDttYXJnaW46MjhweCAwO2ZvbnQtc2l6ZToxNXB4fQojcmVhc29ue21hcmdpbi1ib3R0b206MH0KLnByZXZpZXd7Ym9yZGVyOjFweCBzb2xpZCAjZGNlMWRkO2JvcmRlci1yYWRpdXM6MTZweDtiYWNrZ3JvdW5kOndoaXRlO2JveC1zaGFkb3c6MCAxNnB4IDQ4cHggIzEyMzU0YzBiO292ZXJmbG93OmhpZGRlbjt9Ci5iYXJ7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2FsaWduLWl0ZW1zOmNlbnRlcjtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1saW5lKTtwYWRkaW5nOjE1cHggNiU7Zm9udC1zaXplOjE0cHh9CiNzdGF0dXN7Y29sb3I6IzAwNjU1YztiYWNrZ3JvdW5kOiNkOWYyZWI7cGFkZGluZzo0cHggMTBweDtmb250LXNpemU6MTNweDtib3JkZXItcmFkaXVzOjVweDtmb250LXdlaWdodDo2MDB9CiNzdGF0dXMud2Fybntjb2xvcjojOTkzYjIxO2JhY2tncm91bmQ6I2ZmZjBlN30KLmVtYWlse3BhZGRpbmc6NSUgNyV9Cmgye2ZvbnQtc2l6ZTpjbGFtcCgyMXB4LDIuMjV2dywyNnB4KTttYXJnaW46MCAwIDE1cHg7bGluZS1oZWlnaHQ6MS4yNztsZXR0ZXItc3BhY2luZzotLjAzZW19Ci5oZXJve3BhZGRpbmc6MTlweDtiYWNrZ3JvdW5kOnZhcigtLWluayk7Y29sb3I6d2hpdGU7ZGlzcGxheTpmbGV4O2ZsZXgtZGlyZWN0aW9uOmNvbHVtbjtib3JkZXItcmFkaXVzOjEwcHg7dGV4dC1hbGlnbjpjZW50ZXI7cG9zaXRpb246cmVsYXRpdmU7b3ZlcmZsb3c6aGlkZGVufQouaGVybzpiZWZvcmUsLmhlcm86YWZ0ZXJ7Y29udGVudDoiIjtwb3NpdGlvbjphYnNvbHV0ZTt3aWR0aDoxNzBweDtoZWlnaHQ6MTcwcHg7Ym9yZGVyOjFweCBzb2xpZCAjZmZmZmZmMzI7Ym9yZGVyLXJhZGl1czoxMDAlO2xlZnQ6LTEwNHB4O3RvcDozM3B4O2JveC1zaGFkb3c6MCAwIDAgMTVweCAjZmZmZmZmMDgsMCAwIDAgMzBweCAjZmZmZmZmMDcsMCAwIDAgNDVweCAjZmZmZmZmMDZ9Ci5oZXJvOmFmdGVye2xlZnQ6YXV0bztyaWdodDotMTMycHg7dG9wOi04MHB4fQouaGVybyBie2NvbG9yOiM5MmVhZDI7Zm9udC1zaXplOjQ0cHg7bGluZS1oZWlnaHQ6MS4xMjtsZXR0ZXItc3BhY2luZzotLjA0ZW19Ci5oZXJvIHNwYW57Zm9udC1zaXplOjEzcHg7Y29sb3I6I2Q4ZTRlY30KZGx7bWFyZ2luOjE2cHggMCAyMHB4fQpkbCBkaXYsLmJhbGFuY2V7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2FsaWduLWl0ZW1zOmJhc2VsaW5lO2dhcDoxMnB4fQpkbCBkaXZ7cGFkZGluZzo1cHggMDtjb2xvcjojNDc2MTcyO2ZvbnQtc2l6ZToxNXB4fQpkZHttYXJnaW46MDtmb250LXZhcmlhbnQtbnVtZXJpYzp0YWJ1bGFyLW51bXM7Y29sb3I6dmFyKC0taW5rKX0KLnRvdGFse2JvcmRlci10b3A6MXB4IHNvbGlkIHZhcigtLWxpbmUpO21hcmdpbi10b3A6OHB4O3BhZGRpbmctdG9wOjExcHg7Zm9udC13ZWlnaHQ6NzAwO2NvbG9yOnZhcigtLWluayl9Ci5iYWxhbmNle2JhY2tncm91bmQ6I2YwZjVmNDtwYWRkaW5nOjEzcHggMTVweDtib3JkZXItcmFkaXVzOjdweDtmb250LXNpemU6MTVweH0uYmFsYW5jZSBie2ZvbnQtc2l6ZToyMXB4fQouZm9vdHtmb250LXNpemU6MTNweDtjb2xvcjp2YXIoLS1ncmF5KTttYXJnaW4tdG9wOjE4cHh9CiNob2xke3BhZGRpbmc6MTUlIDklfQojaG9sZCBpe2Rpc3BsYXk6aW5saW5lLWJsb2NrO2ZvbnQtc3R5bGU6bm9ybWFsO2NvbG9yOiNhZjQ3Mjk7Zm9udC1zaXplOjMwcHg7YmFja2dyb3VuZDojZmZmMGU3O3BhZGRpbmc6NHB4IDE2cHg7Ym9yZGVyLXJhZGl1czoxMHB4O21hcmdpbi1ib3R0b206MjJweH0KI2hvbGQgcHtjb2xvcjp2YXIoLS1ncmF5KX0KQG1lZGlhKG1heC13aWR0aDo3NDBweCl7bWFpbntncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyO2dhcDoxNXB4O21hcmdpbjoyNHB4IDB9LnN3aXRjaHtmbGV4LWRpcmVjdGlvbjpyb3c7Z2FwOjdweDttYXJnaW46MTZweCAwfS5zd2l0Y2ggYnV0dG9ue2Rpc3BsYXk6YmxvY2s7ZmxleDoxO3RleHQtYWxpZ246Y2VudGVyO2ZvbnQtc2l6ZToxNHB4O3BhZGRpbmc6OXB4IDNweH0uc3dpdGNoIGl7ZGlzcGxheTpibG9jazttYXJnaW46MCBhdXRvIDNweH0uc3dpdGNoIHN0cm9uZ3tkaXNwbGF5Om5vbmV9Lm1ldGF7bWFyZ2luOjE1cHggMH1oZWFkZXJ7Z2FwOjNweH0jbGVkZ2Vye2ZvbnQtc2l6ZToxNHB4fS5iYXJ7cGFkZGluZzoxMnB4IDUlfS5lbWFpbHtwYWRkaW5nOjYlfS5iYWxhbmNle2ZvbnQtc2l6ZToxNHB4fS5oZXJvIGJ7Zm9udC1zaXplOjM4cHh9fQpAbWVkaWEgcHJpbnR7Ym9keXtiYWNrZ3JvdW5kOndoaXRlfS5zd2l0Y2ggYnV0dG9uW2FyaWEtcHJlc3NlZD1mYWxzZV17ZGlzcGxheTpub25lfS5zd2l0Y2ggYnV0dG9uW2FyaWEtcHJlc3NlZD10cnVlXXtjb2xvcjpibGFja30uaGVyb3tib3JkZXI6MXB4IHNvbGlkO2NvbG9yOmJsYWNrfS5oZXJvIGIsLmhlcm8gc3Bhbntjb2xvcjpibGFja30ucHJldmlld3ticmVhay1pbnNpZGU6YXZvaWR9fQo8L3N0eWxlPgo8ZGl2IGNsYXNzPSJ3cmFwIj4KPGhlYWRlcj48Yj48ZW0+PC9lbT7kvJrlkZjmnYPnm4ogRURN44CAL+OAgOWkh+eUqOmihOiniDwvYj48c3Bhbj7or77loILlkIjmiJDmlbDmja4gwrcg56a757q/5ryU56S6IMK3IOS4jeWPkemAgemCruS7tjwvc3Bhbj48L2hlYWRlcj4KPG1haW4+CjxzZWN0aW9uPgo8ZGl2IGNsYXNzPSJraWNrZXIiPue9keW6l+iuouWNleenr+WIhuWIsOi0pjwvZGl2Pgo8aDE+6L+Z56yU56ev5YiG6IO95Y+R6YCa55+l5ZCX77yfPC9oMT4KPHA+6YCJ5LiA56yU55Sz6aKG77yM5YWI55yL6LSm5pys77yM5YaN5a+554Wn5piO57uG5Y2h44CC5YGH6K6+5Lya5ZGY5b2S5bGe44CB5pS25Lu26LWE5qC85LiO5YW25LuW5Y+R6YCB5p2h5Lu26YO95bey56Gu6K6k44CCPC9wPgo8ZGl2IGNsYXNzPSJzd2l0Y2giIHJvbGU9Imdyb3VwIiBhcmlhLWxhYmVsPSLpgInmi6nmqKHmi5/nlLPpooYiPgo8YnV0dG9uIGFyaWEtcHJlc3NlZD0idHJ1ZSIgZGF0YS1pZD0iQSI+PGk+QTwvaT7nlLPpooYgMDE3PHN0cm9uZz7ihpI8L3N0cm9uZz48L2J1dHRvbj4KPGJ1dHRvbiBhcmlhLXByZXNzZWQ9ImZhbHNlIiBkYXRhLWlkPSJCIj48aT5CPC9pPuaXoOmmluWlljxzdHJvbmc+4oaSPC9zdHJvbmc+PC9idXR0b24+CjxidXR0b24gYXJpYS1wcmVzc2VkPSJmYWxzZSIgZGF0YS1pZD0iQyI+PGk+QzwvaT7pppblpZbmnKrnn6U8c3Ryb25nPuKGkjwvc3Ryb25nPjwvYnV0dG9uPgo8L2Rpdj4KPGRpdiBjbGFzcz0ibWV0YSIgYXJpYS1saXZlPSJwb2xpdGUiPjxiIGlkPSJsYWJlbCI+PC9iPjxwIGlkPSJsZWRnZXIiPjwvcD48cCBpZD0icmVhc29uIj48L3A+PC9kaXY+CjxzbWFsbD7mnKzpobXlj6rmqKHmi5/liKTmlq3kuI7lsZXnpLrjgILkvb/nlKjlpIfnlKjpobXlj6/nu4PkuaDpqozmlLbvvIzor77lkI7ku43pnIDni6znq4vnlJ/miJDlubbkv67mlLnoh6rlt7HnmoTpobXpnaLjgII8L3NtYWxsPgo8L3NlY3Rpb24+CjxzZWN0aW9uIGNsYXNzPSJwcmV2aWV3IiBhcmlhLWxpdmU9InBvbGl0ZSI+CjxkaXYgY2xhc3M9ImJhciI+PGI+6YKu5Lu25piO57uG5Y2hPC9iPjxzcGFuIGlkPSJzdGF0dXMiPjwvc3Bhbj48L2Rpdj4KPGRpdiBpZD0iY2FyZCIgY2xhc3M9ImVtYWlsIiBsYW5nPSJlbiI+CjxoMj5Zb3VyIHBvaW50cyBoYXZlIGFycml2ZWQuPC9oMj4KPGRpdiBjbGFzcz0iaGVybyI+PGIgaWQ9ImJpZyI+PC9iPjxzdHJvbmc+cmV3YXJkIHBvaW50czwvc3Ryb25nPjxzcGFuPkZyb20geW91ciBvcmRlcjwvc3Bhbj48L2Rpdj4KPGRsPgo8ZGl2PjxkdD5PcmRlciBwb2ludHM8L2R0PjxkZCBpZD0iYmFzZSI+PC9kZD48L2Rpdj4KPGRpdiBpZD0iYm9udXNSb3ciPjxkdD5GaXJzdCBjbGFpbSBib251czwvZHQ+PGRkIGlkPSJib251cyI+PC9kZD48L2Rpdj4KPGRpdiBjbGFzcz0idG90YWwiPjxkdD5Ub3RhbCBwb2ludHMgZWFybmVkPC9kdD48ZGQgaWQ9InRvdGFsIj48L2RkPjwvZGl2Pgo8L2RsPgo8ZGl2IGNsYXNzPSJiYWxhbmNlIj48c3Bhbj5Ub3RhbCBhdmFpbGFibGUgcmV3YXJkIHBvaW50czwvc3Bhbj48YiBpZD0iYmFsYW5jZSI+PC9iPjwvZGl2Pgo8cCBjbGFzcz0iZm9vdCIgbGFuZz0iemgtQ04iPuWIhuWIq+aguOWvueacrOasoeaWsOWinuS4juWPr+eUqOS9memineOAguS4pOmhueWdh+ivu+WPluaooeaLn+i0puacrOW/q+eFp+OAgjwvcD4KPC9kaXY+CjxkaXYgaWQ9ImhvbGQiIGhpZGRlbj48aSBhcmlhLWhpZGRlbj0idHJ1ZSI+4oWhPC9pPjxoMj7mmoLnvJPmtL7lj5HvvIznrYnlvoXmoLjlrp48L2gyPjxwPummluWllui1hOagvOaIluWFpei0pue7k+aenOWwmuacquehruWumuOAguWFiOivt+WQjuerr+aguOWvueWujOaVtOi0puacrO+8jOehruiupOWQjumHjeaWsOajgOafpei1hOagvOWSjOWOu+mHjeiusOW9leOAguacrOasoeS4jeeUn+aIkOaIkOWKn+mCruS7tuOAgjwvcD48L2Rpdj4KPC9zZWN0aW9uPgo8L21haW4+CjwvZGl2Pgo8c2NyaXB0Pgpjb25zdCBjYXNlcz17CiBBOntiYXNlOjI0MCxib251czo4MCx0b3RhbDozMjAsYmFsYW5jZTo5NTAscmVhZHk6dHJ1ZSx0aXRsZToi55Sz6aKGIDAxNyDlt7LlrozmlbTlhaXotKYiLHRpcDoi5pys5qyh6aaW5aWW5Li65q2j77yM5bGV56S65aWW5Yqx6KGM44CCOTUwIOaYr+i/meeslOWFpei0puWQjueahOWPr+eUqOS9memineOAgiJ9LAogQjp7YmFzZToyNDAsYm9udXM6MCx0b3RhbDoyNDAsYmFsYW5jZTowLHJlYWR5OnRydWUsdGl0bGU6IuW3suWujOaVtOWFpei0pu+8jOaYjuehruaXoOmmluWlliIsdGlwOiLmlbTooYzpmpDol4/pppblpZbvvIzkv53nlZnlj6/nlKjkvZnpop0gMOOAgui/meS4queJueiuvuagt+S+i+eUqOadpeajgOmqjOS4pOenjembtuWAvOeahOWMuuWIq+OAgiJ9LAogQzp7YmFzZToyNDAsYm9udXM6bnVsbCx0b3RhbDpudWxsLGJhbGFuY2U6bnVsbCxyZWFkeTpmYWxzZSx0aXRsZToi5LuF5Z+656GA5YiG5bey56Gu6K6kIix0aXA6IuacquefpeS4jeiDveWhq+aIkCAw44CC5YWI5pqC5YGc5oiQ5Yqf6YCa55+l77yM5LiN5oqK5Z+656GA5YiG5b2T5oiQ5pys5qyh5Yiw6LSm5oC76aKd44CCIn0KfTsKY29uc3QgZWw9aWQ9PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsKY29uc3QgdmFsPXg9Png9PT1udWxsPyLlvoXmoLjlrp4iOngudG9Mb2NhbGVTdHJpbmcoJ2VuLVVTJyk7CmZ1bmN0aW9uIGNob29zZShpZCl7CiBjb25zdCByPWNhc2VzW2lkXTsKIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ2J1dHRvbltkYXRhLWlkXScpLmZvckVhY2goYj0+Yi5zZXRBdHRyaWJ1dGUoJ2FyaWEtcHJlc3NlZCcsU3RyaW5nKGIuZGF0YXNldC5pZD09PWlkKSkpOwogZWwoImxhYmVsIikudGV4dENvbnRlbnQ9aWQrIuOAgCIrci50aXRsZTsKIGVsKCJsZWRnZXIiKS50ZXh0Q29udGVudD0i5Z+656GAICIrdmFsKHIuYmFzZSkrIiDCtyDpppblpZYgIit2YWwoci5ib251cykrIiDCtyDmnKzmrKHliLDotKYgIit2YWwoci50b3RhbCkrIiDCtyDlj6/nlKjkvZnpop0gIit2YWwoci5iYWxhbmNlKTsKIGVsKCJyZWFzb24iKS50ZXh0Q29udGVudD1yLnRpcDsKIGVsKCJjYXJkIikuaGlkZGVuPSFyLnJlYWR5O2VsKCJob2xkIikuaGlkZGVuPXIucmVhZHk7CiBlbCgic3RhdHVzIikudGV4dENvbnRlbnQ9ci5yZWFkeT8i5Y+v55Sf5oiQ6aKE6KeIIjoi5pqC5YGc6YCa55+lIjsKIGVsKCJzdGF0dXMiKS5jbGFzc0xpc3QudG9nZ2xlKCd3YXJuJywhci5yZWFkeSk7CiBlbCgiYm9udXNSb3ciKS5oaWRkZW49IShyLmJvbnVzPjApOwogZm9yKGNvbnN0IGYgb2YgWyJiYXNlIiwiYm9udXMiLCJ0b3RhbCIsImJhbGFuY2UiXSllbChmKS50ZXh0Q29udGVudD1yLnJlYWR5P3ZhbChyW2ZdKToiIjsKIGVsKCJiaWciKS50ZXh0Q29udGVudD1yLnJlYWR5P3ZhbChyLnRvdGFsKToiIjsKfQpkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCdidXR0b25bZGF0YS1pZF0nKS5mb3JFYWNoKGI9PmIub25jbGljaz0oKT0+Y2hvb3NlKGIuZGF0YXNldC5pZCkpO2Nob29zZSgiQSIpOwo8L3NjcmlwdD4KPC9odG1sPgo='),c=>c.charCodeAt(0));
+$('fallback').href=URL.createObjectURL(new Blob([backupBytes],{type:'text/html;charset=utf-8'}));
+</script>
+</html>

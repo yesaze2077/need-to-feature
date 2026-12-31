@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>点线面 · 用户旅程与事项矩阵</title>
+<style>
+:root{--dark:#063837;--red:#b52a11;--paper:#fff9ed}*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--dark);background:#e7e5db}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}button,textarea{font:inherit}button{cursor:pointer;background:none;border:0;color:inherit;padding:0}button:hover{filter:brightness(1.18)}button:focus-visible,textarea:focus-visible{outline:3px solid #db4c26;outline-offset:3px}
+#projector{position:fixed;inset:0;background:#011c1e;color:white;display:flex;flex-direction:column}#stage{display:flex;position:relative;align-items:center;justify-content:center;flex:1;min-height:0}
+#picture{position:relative}#current{width:100%;display:block}#act{position:absolute;top:54.1%;left:60.3%;height:9.2%;width:26.4%;transform:rotate(1.5deg)}
+#act:hover{outline:3px solid #ffb75d;outline-offset:4px}
+nav,header,.bar,.keyline,.paperBottom{display:flex;gap:16px;align-items:center;justify-content:space-between}nav{background:#032a2c;padding:8px 2.7vw;min-height:53px;white-space:nowrap;font-size:14px;gap:8px;position:relative}#track{position:absolute;top:0;left:0;height:3px;background:#ff7046}nav button,nav span{padding:6px 10px;font-weight:600}nav button:hover,.bar button:hover{background:#21514b}#heading{font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;color:#e1eae4;min-width:0}#time{color:#b1d8cb;font-variant-numeric:tabular-nums}#next,button.solid{color:white;background:#ba3417;padding:7px 16px;border-radius:3px}nav button:disabled{opacity:.4;cursor:default}#pos{font-variant-numeric:tabular-nums}
+body.view{overflow:hidden}body.view #all{display:none}body:not(.view) #projector{display:none}
+main{max-width:1090px;margin:26px auto;background:var(--paper);padding:clamp(20px,4vw,54px)}header{border-bottom:2px solid var(--dark);padding-bottom:13px;font-weight:bold}.dot{display:inline-block;background:#d13917;width:13px;height:13px;border-radius:50%;margin-right:12px}h1{font-size:clamp(30px,3.3vw,46px);line-height:1.25;margin:24px 0 12px}#intro>p{font-size:18px;margin:10px 0 20px}.samples{display:grid;grid-template-columns:1fr 1fr;gap:15px}figure{margin:0}figure b,.number{color:var(--red);font-weight:700;margin-right:.9em}figcaption{font-weight:640;margin-top:5px}img{display:block;width:100%}.thumb{width:100%;display:block;cursor:zoom-in}.thumb:hover{filter:brightness(1.035)}.keyline{margin:24px 0;background:#063837;color:white;padding:16px 22px;flex-wrap:wrap}.keyline b{color:#ffb295;margin-right:7px}article{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:24px;padding:29px 0;border-top:1px solid #a8b7ae}article h2{line-height:1.4;font-size:21px}article p{font-size:15px;margin-top:8px;color:#284446}article p.sub{color:#982913;font-size:16px;font-weight:650}article small{display:block;margin-top:7px;color:#587170}article .thumb{box-shadow:3px 7px 10px #3118061a}
+dialog{max-width:min(960px,96vw);width:880px;max-height:90dvh;padding:0;background:var(--paper);color:var(--dark);border:none}dialog::backdrop{background:#061817bc}.bar{background:var(--dark);color:white;padding:12px 20px;position:sticky;top:0;z-index:3}.bar button{padding:5px 9px}.inside{padding:24px 32px 32px}.inside h2{margin-bottom:14px;line-height:1.35;font-size:24px}.inside p{margin:11px 0;font-size:17px;line-height:1.78}.inside small{display:block;color:#466964}.menu{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px}.menu button{text-align:left;padding:9px 4px;border-bottom:1px solid #b8c5bb;font-size:15px}.menu button.current{color:#9e280f;font-weight:650}.menu button:hover{background:#e1e8db}.menu b{margin-right:6px;color:var(--red)}.menu div{grid-column:1/-1;margin:7px 0;font-size:14px;color:#426365}
+.worksheet{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.worksheet label{font-weight:650}.worksheet textarea{font-size:15px;padding:10px 9px;width:100%;min-height:110px;display:block;margin-top:5px;resize:vertical;line-height:1.45;border:1px solid #aabab2;border-radius:2px}.worksheet .wide{grid-column:1/-1}.wide textarea{min-height:69px}.paperBottom{margin-top:15px;gap:8px}#written{font-size:14px;color:#345753}
+@media(max-width:950px){#heading{display:none}#full{margin-left:auto}nav{gap:3px;padding:7px 10px}nav button,nav span{padding:6px 7px}main{margin:0}.menu{grid-template-columns:1fr}}
+@media(max-width:750px){#time,#full,#reset,.long{display:none}nav{gap:1px;padding:4px 4px;font-size:13px;min-height:43px}nav button,nav span,#next{padding:5px}#overview{margin-left:auto}article,.samples,.worksheet{grid-template-columns:1fr}article{gap:16px}header{font-size:13px}.keyline{gap:5px;flex-direction:column;align-items:start}.inside{padding:18px}.inside p{font-size:16px}.worksheet textarea{min-height:72px}#intro>p{font-size:16px}.paperBottom{flex-wrap:wrap}}
+@media(max-height:550px){nav{padding-block:2px;min-height:37px}nav button,nav span,#next{padding-block:3px}}
+@page{size:A4;margin:13mm 13mm}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;color:var(--dark)}#projector,dialog,#intro{display:none!important}body.view #all,#all{display:block!important;margin:0;width:100%;max-width:none;padding:0;background:white}#listing{display:block}article{height:132mm;display:block;padding:5mm 0 4mm;break-inside:avoid;position:relative}article:nth-child(2n){break-after:page}article:nth-child(odd){border-top:none}article>div:first-child{display:flex;gap:18px;align-items:flex-start}article .thumb{width:101mm;box-shadow:none;flex-shrink:0}article small{font-size:12px;line-height:1.5;width:100%;margin-top:0}article h2{font-size:18px;margin-top:11px}article p{line-height:1.5;font-size:13px;margin-top:6px}article p.sub{font-size:13px}.printOnly{display:block!important;padding-top:12px;font-size:15px;color:var(--dark);line-height:1.5}}
+#work{width:min(1170px,96vw);max-width:96vw}#gridScroll{max-width:100%;overflow:auto}#write{border-collapse:collapse;width:100%;min-width:770px;table-layout:fixed}#write th,#write td{border:1px solid #b0baab}#write td{background:#fffdfa}#write th{background:#dbe7da;padding:8px 2px}#write th:first-child{width:88px;position:sticky;left:0}#write thead th{background:#063837;color:#fff9ed;font-size:15px}#write textarea{font-size:15px;padding:4px 7px;display:block;background:transparent;border:none;resize:vertical;line-height:1.4;min-height:45px;width:100%}#write .sel{background:#ffe9c8}#write textarea:focus{outline-offset:-2px;outline:2px solid #b42b14}
+#fields{grid-template-columns:1fr 1fr}#fields textarea{min-height:62px}.menu button.chapter{border-left:5px solid #c33718;padding-left:10px;font-weight:750;background:#d7e5d7}.menu b{min-width:37px;display:inline-block}
+#links button,.mark,.detailHint{position:absolute}.mark{background:#f8b63935;pointer-events:none;box-shadow:inset 0 0 0 2px #ae2010}.cell:focus-visible,.cell:hover,.link:not(.coverLink):hover{outline:3px solid #dd4d27;outline-offset:-2px;background:#ffd5931f}.detailHint{bottom:0%;left:0;right:0;height:18.3%;background:#063837;color:#fff9ed;padding:1% 4%;font-size:clamp(14px,min(2.6vw,4.2vh),45px);text-align:center;display:flex;justify-content:center;align-items:center;font-weight:700;pointer-events:none}.link{z-index:1}
+@media(max-width:740px){#fields{grid-template-columns:1fr}#write th:first-child{width:67px}#menu{padding:3px}nav{font-size:12px;padding:2px;gap:0}}
+@media print{.printOnly{font-size:13.4px;line-height:1.43}article h2{font-size:17px}}
+#work .inside{padding-top:15px;padding-bottom:0}#work h2{margin-bottom:6px}#work p{margin:7px 0}#work .paperBottom{position:sticky;bottom:0;z-index:3;background:var(--paper);border-top:1px solid #c3ccc0;margin-top:9px;padding:9px 0}
+#work #fields{gap:8px 12px}#fields textarea{margin-top:2px;padding:7px;min-height:52px}#gridScroll{max-height:47vh}#write thead th{position:sticky;top:0;z-index:2}#write thead th:first-child{z-index:3}
+@media(max-height:550px){#work .paperBottom{position:static}#gridScroll{max-height:none}}
+</style></head><body>
+<main id="all"><div id="intro">
+<header><div><i class="dot"></i>运营产品课　/　点线面</div><button id="play" class="solid">开始放映　▶</button></header>
+<h1>从需求到产品功能</h1><p>沿着用户旅程找触点，在每个触点下拆出具体事项。跟着申领 017，从填一张矩阵走到团队交付。</p>
+<div id="featured" class="samples"></div>
+<div class="keyline"><span><b>20 分钟</b>方法与双视角</span><span><b>27 分钟</b>一笔申领走完全程</span><span><b>13 分钟</b>互评与复述</span></div>
+<h2>逐页备课　/　24 页</h2><p>点击任一张图可从该页放映。1.5 学会读矩阵，2.3 核对申领案例，3.1 打开练习表。</p>
+</div><div id="listing"></div></main>
+<div id="projector"><div id="stage"><div id="picture"><img id="current" alt=""><div id="links"></div></div></div>
+<nav><div id="track"></div><button id="back" title="上一页">←<span class="long">上页</span></button><span id="pos"></span><button id="next" title="下一页"><span class="long">下页</span>→</button>
+<button id="menu">目录</button><span id="time"></span><span id="heading"></span><button id="overview">全览</button><button id="notes"><span class="long">讲师</span>备注</button><button id="lab">填矩阵</button><button id="full">全屏</button></nav></div>
+<dialog id="pane"><div class="bar"><strong id="dtitle"></strong><button id="close">关闭 ×</button></div><div class="inside" id="detail"></div></dialog>
+<dialog id="work"><div class="bar"><strong>点线面矩阵　/　课堂练习</strong><button id="backwork">回到课件 ×</button></div><div class="inside"><h2>4 分钟写，3 分钟问，3 分钟改</h2><small>选一列，先填两个相关的面。点击任一格，可在下方为它单独写交接说明。导出时会保留所有已填内容。</small><p></p><div id="gridScroll"><table id="write"></table></div><p><b id="where"></b></p><div class="worksheet" id="fields"></div>
+<div class="paperBottom"><button id="export" class="solid">导出我的记录 ↓</button><span id="written" role="status">刷新或关闭页面前请导出。仅使用课堂模拟数据。</span></div></div></dialog>
+<script>
+const pages=[{"i":1,"N":"01","cd":"0","ch":0,"chapter":"课程导入","dur":1,"start":0,"time":"00–01","name":"点线面","sub":"从一句运营需求到可验收的产品功能。","notes":"请想一条最近收到的运营需求，尽量记住对方的原话。假如今天就交给另一位同事，你们会用同一个标准判断它做完了吗？|这节课结束时，请带走一张填过的矩阵和一句同事能独立验证的标准。我们分三步把它做出来。","screen":"运营产品课　60 分钟｜点线面｜从需求到产品功能","links":[{"to":2,"x":0,"y":0,"w":1600,"h":900}]},{"i":2,"N":"02","cd":"0.1","ch":0,"chapter":"课程导入","dur":1,"start":1,"time":"01–02","name":"课程目录","sub":"导入与方法 20 分钟，案例 27 分钟，练习与复述 13 分钟。","notes":"前二十分钟学画矩阵。接下来二十七分钟，用一笔申领走完从调研到上线复盘的过程。最后十三分钟，换你来写，请同伴判断。|请留好刚才那句原话。先从这里开始，看一句想法怎样变成可以讨论的需求。","screen":"1 用点线面拆解需求　2 开发会员积分到账通知　3 用矩阵完成任务交接","links":[{"to":3,"x":78,"y":237,"w":1440,"h":159},{"to":10,"x":78,"y":413,"w":1440,"h":159},{"to":21,"x":78,"y":589,"w":1440,"h":159}]},{"i":3,"N":"03","cd":"1","ch":1,"chapter":"用点线面拆解需求","dur":1,"start":2,"time":"02–03","name":"用点线面拆解需求","sub":"把用户想要的结果、要走的路和每一步的待办画在一张图上。","notes":"请大家把刚才想的需求写成一句原话，先保留它原来的样子。|一会儿我们要把这句话变成一张图。先看图上用到的点、线、面分别能回答什么问题。","screen":"第 1 章　用点线面拆解需求","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":4,"N":"04","cd":"1.1","ch":1,"chapter":"用点线面拆解需求","dur":2,"start":3,"time":"03–05","name":"点、线、面，各自解决一个问题","sub":"从目标出发，沿着事情的经过找出需要的支持。","notes":"红球标出要解决的问题，红绳带我们沿着事情的前后经过走一遍，穿过的纸面提醒我们要找出支撑这一路的规则和资源。|三个问题可以来回问。如果起点只有一句“加个功能”，我们连这条线要带谁去哪里都不知道。先试着把这个点说清楚。","screen":"点　要解决什么？线　事情怎样走完？面　还缺什么支持？","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":5,"N":"05","cd":"1.2","ch":1,"chapter":"用点线面拆解需求","dur":2,"start":5,"time":"05–07","name":"“加个功能”背后，谁遇到了困难？","sub":"拿到原话，找证据，再写出可以确认的结果。","notes":"先把功能名遮住，请大家用一句话说出谁在什么场景遇到什么困难。调研时，把对方的原话与同一次操作记录放在一起，分开写下已经知道和还要核实的事。|最后补上“解决后，这个人能看到什么”。这句话给了我们一个终点。现在回到事情开始的地方，沿着用户的操作走到这个终点。","screen":"谁遇到了什么？凭什么这样判断？怎样算解决？","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":6,"N":"06","cd":"1.3","ch":1,"chapter":"用点线面拆解需求","dur":3,"start":7,"time":"07–10","name":"从起点走到结果，画出两种分支","sub":"能补齐就返回原步骤，无法继续时说明原因并结束。","notes":"先画条件都满足时的正常路径。每走一步，就问用户收到了什么反馈、下一步能做什么，以及现在是否已经能确认结果。跟着用户画是用户旅程，换成执行者也能整理出操作流程。|现在停在判断处。能补齐的回到原步骤，不能继续的要讲清原因和去向。箭头很容易画，可是谁来判断条件齐了？判断时要拿到哪些东西？","screen":"起点、过程、判断、继续、终点。条件不齐时，补齐后再判断或说明原因后结束。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":7,"N":"07","cd":"1.4","ch":1,"chapter":"用点线面拆解需求","dur":3,"start":10,"time":"10–13","name":"要判断能否继续，需要哪些支持？","sub":"在有判断、有交接的节点，说清谁要给谁什么。","notes":"沿用刚才的判断节点。策略说清什么情况下可以继续，数据要给出证据。缺了材料，内容要告诉用户补什么，产品要提供入口，技术还要保证重新提交不会重复执行。|让同伴挑出最重要的两项支持。每个触点都这样问一遍，零散的答案就多了。我们把触点排成列、把五个问题排成行，就能同时看清它们。","screen":"策略定边界，内容定信息，产品定路径，数据给依据，技术保证执行。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":8,"N":"08","cd":"1.5","ch":1,"chapter":"用点线面拆解需求","dur":4,"start":13,"time":"13–17","name":"横向看旅程，纵向拆支持，交叉处写待办","sub":"把需求拆成一个个用户触点。按顺序排成线，再沿每个触点去找所需的面。","notes":"先横读表头，从进入页面走到核对结果。再沿“收到结果”这列向下读，检查谁决定时机、写提示、放按钮、关联数据、避免重复。最后横读产品行，看看按钮能不能接到详情。|现在选中“收到结果 × 产品”。写下“设置查看按钮”就有了待办。假如研发做出了按钮，用户点开却找不到刚才的结果，这件事算完成了吗？我们换到团队这边看。","screen":"三种读法。横读表头看旅程，纵读单列看依赖，横读单行看一类工作。每格写判断或待办。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":9,"N":"09","cd":"1.6","ch":1,"chapter":"用点线面拆解需求","dur":3,"start":17,"time":"17–20","name":"同一套点线面，用两次","sub":"用户怎样办成一件事，团队怎样把它交付出来。","notes":"第一遍跟着用户走，关心他能否查到自己的结果。第二遍跟着团队走，要交付的是支持查询的功能。团队按调研、评审、开发、验收的先后关系工作，每一次都要明确谁提供什么。|连接两条线的就是验收标准。可以这样说，“从本次通知点开后，用户能核对对应记录的编号和结果”。现在我们把“本次通知”换成一封具体的会员邮件。","screen":"用户视角　目标、旅程、支持。团队视角　功能、流程、协作。把用户想要的结果，写成团队的验收标准。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":10,"N":"10","cd":"2","ch":2,"chapter":"开发会员积分到账通知","dur":1,"start":20,"time":"20–21","name":"开发会员积分到账通知","sub":"跟着申领 017，从确认会员需求走到上线复盘。","notes":"刚才我们画了从进入页面到核对结果的路径。现在把场景换成一笔会员积分申领。|请记住申领编号 017。我们先听运营想做什么，再听会员到底想查什么。","screen":"第 2 章　开发会员积分到账通知","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":11,"N":"11","cd":"2.1","ch":2,"chapter":"开发会员积分到账通知","dur":2,"start":21,"time":"21–23","name":"“我上次申领的那笔，到底加了多少分？”","sub":"区分运营提出的方案和会员想确认的结果。","notes":"运营说“做一封积分到账邮件”，会员却在问“我上次申领的那笔，到底加了多少分”。先查同一笔网店订单申领的账本和会员页面，区分积分还没到账，还是已经到账却查不到。|课堂假设是后一种。我们把目标写成“会员能自己核对申领 017 的新增积分”。既然要自己核对，就得走到明细。请大家从提交申领开始，数一数会员会经历几个触点。","screen":"运营提出做一封积分到账邮件。会员需要知道某一笔申领究竟增加了多少分。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":12,"N":"12","cd":"2.2","ch":2,"chapter":"开发会员积分到账通知","dur":3,"start":23,"time":"23–26","name":"从提交申领到核对积分，会员会经过哪几步？","sub":"提交申领 → 收到到账邮件 → 点击查看积分 → 登录账户（如需）→ 核对积分明细。","notes":"沿红绳依次读出五个触点。申领后，审核、完整入账、收件资格和防重发生在后台，会员实际收到的是回执。点击后，已登录的人走虚线直达明细，尚未登录的人完成登录再返回。|两条路要到达同一笔记录。把这五个触点原样写在矩阵顶端，我们就能检查第四列背后，除了“能登录”还需要什么。","screen":"会员走五个触点。已登录时跳过第四步。审核、入账、收件资格和防重是发出通知前要完成的事。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":13,"N":"13","cd":"2.3","ch":2,"chapter":"开发会员积分到账通知","dur":4,"start":26,"time":"26–30","name":"把会员旅程拆成一张待办矩阵","sub":"五列保留会员触点的顺序，五行列出策略、内容、产品、数据、技术的具体事项。","notes":"沿第四列往下读。先按登录状态分流，提示登录后继续，再确认返回页面、会员身份和目标地址。已经登录的人可以跳过第四步，但到达的明细必须相同。|沿产品行横读，前面是申领表单、回执和积分页链接，后面要找到对应申领。中间这格“登录后回到明细”一旦漏掉，两端就接不上了。点击它，看看怎样交给下一位。","screen":"登录账户 × 产品。登录后回到明细。已登录时跳过登录，直接查看本人申领。","links":[{"to":14,"x":1007,"y":499,"w":259,"h":75},{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":14,"N":"14","cd":"2.4","ch":2,"chapter":"开发会员积分到账通知","dur":2,"start":30,"time":"30–32","name":"把一格待办写成可交接的任务","sub":"将触点和支撑面交叉处的动作，落实到责任人、产出、依赖和验收结果。","notes":"只给研发一句“登录后回到明细”，还缺了起始状态和具体目的地。评审前产品负责人画两条路线，后端提供授权测试账号与记录，研发接通返回逻辑，运营从同一封回执分别走两条路。|现在可以写下第一条标准，“点开找得到”。通过的标志是查到申领 017 新增的 320 分。可如果邮件和明细的数字不同呢？回到第二列，查这封邮件的数字来自哪里。","screen":"登录账户 × 产品 → 登录后回到明细。明确谁负责、交付什么、依赖谁、怎样验证。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":15,"N":"15","cd":"2.5","ch":2,"chapter":"开发会员积分到账通知","dur":2,"start":32,"time":"32–34","name":"邮件里的 320 分，怎样和明细对上？","sub":"两条验收标准要一起满足。数字对得上，点开找得到。","notes":"请分别读出账本里的基础 240、首次奖励 80、本次新增 320、入账后可用 950。四项各取账本实值，不能把余额当作本次新增。确认无首奖时隐藏奖励行，余额确实为零时仍显示零。未知状态要先核实。|这就有了第二条标准，“数字对得上”。一条约束跳转，一条约束内容。把两条都写进产品需求文档，看看产品、研发和运营各自要交出什么。","screen":"完整入账样例　基础 240，首次奖励 80，本次新增 320，入账后可用 950。分清无首奖、余额为零和状态未知。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":16,"N":"16","cd":"2.6","ch":2,"chapter":"开发会员积分到账通知","dur":3,"start":34,"time":"34–37","name":"怎样把“会员能核对积分”交给团队？","sub":"一条开发流程，三次有明确结果的交接。","notes":"沿三张纸读交付物。第一张把会员原话、两条标准和发送规则写进一页需求。第二张按依赖排期，接通账本和登录返回路径，交出可测试版本。第三张拿实收回执核对同一笔数据，决定发布与复盘。|先回到第一张纸。要让数字对得上，团队必须先决定什么时候可以说“已到账”。如果审核刚通过，能马上通知吗？","screen":"核对会员原话与账本 → 写需求文档（PRD）→ 评审 → 排期分工 → 开发与联调 → 测试与业务验收 → 上线与复盘。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":17,"N":"17","cd":"2.7","ch":2,"chapter":"开发会员积分到账通知","dur":2,"start":37,"time":"37–39","name":"审核通过，就能说积分已到账吗？","sub":"两份记录代表两件事。评审要把这一区别变成开发依赖。","notes":"审核记录证明申领资格。假设基础 240 分已到账，首奖还在核实，此时先发 240 分会有什么后果？等到适用的 80 分首奖也到账，再看账本，本次新增才确定为 320 分。|评审结论写入 R1。运营给样例，前端可以先排版，后端交出完整入账信号和授权样本后再联调。现在假设联调完成，测试邮箱收到了一封回执，我们拿两条标准逐项验。","screen":"审核记录证明资格，账本证明入账。能否发信还取决于收件条件和有无重复。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":18,"N":"18","cd":"2.8","ch":2,"chapter":"开发会员积分到账通知","dur":3,"start":39,"time":"39–42","name":"测试邮件收到了，验收就通过了吗？","sub":"已核实收件和积分数字，还需验证点击后的实际落点。","notes":"课堂模拟中，测试邮箱已经收到回执。请对照申领 017 的账本，本次新增 320，入账后可用 950。“数字对得上”有了依据。还有哪一条没验？先请大家各自判断。|“点开找得到”还没有证据。假设会员此时未登录，请说出点完按钮、登录成功以后应该看到什么。点击“查看我的积分”比较两种结果。这里仅切换课件，不访问账号。","screen":"测试邮箱已收到回执。新增积分和余额与账本一致。未登录时点击，最终到了哪里？","links":[{"to":19,"x":965,"y":484,"w":424,"h":84},{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":19,"N":"19","cd":"2.9","ch":2,"chapter":"开发会员积分到账通知","dur":2,"start":42,"time":"42–44","name":"登录成功了，积分在哪儿？","sub":"左边进错账户页，右边才能核对申领 017 的新增。","notes":"左右两边都可能登录成功。左边只到了通用账户页，找不到申领 017，所以这条路径未通过。右边能核对同一笔新增 320 分，才符合预期。请回指 2.3 的“登录账户 × 产品”这一格。|若需求遗漏路径，就补充评审。若实现跳错，修复后分已登录和未登录两种状态复测。课堂截图不能替代实测。假设两条路都通过，我们怎样判断上线后真的帮到了会员？","screen":"登录后进入账户设置，无法核对。预期进入积分明细，申领 017 新增 320，入账后可用 950。修复后分两种登录状态复测。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":20,"N":"20","cd":"2.10","ch":2,"chapter":"开发会员积分到账通知","dur":3,"start":44,"time":"44–47","name":"两条路径都走通后，怎样判断功能有用？","sub":"小范围验证功能，再用会员反馈和同口径指标检查业务效果。","notes":"发布前用授权样本核对收件、数字和两条路径。小范围通过再扩大。错发、错额、重复或跳转错误时暂停受影响通知，保留在途和发送记录，回退后复测。已发邮件无法收回。|按相同观察期，用可关联的去重到账工单数除以观察期完整的完成申领数，再乘一千。检查关联率和客服口径，前后差异不能直接归因。如果仍有会员说“我点了，却没找到积分”，你会回查哪一格？","screen":"小范围核实收件与落点。发布后看会员能否独立核对，并跟踪每千笔完成申领对应的到账咨询工单数。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":21,"N":"21","cd":"3","ch":3,"chapter":"用矩阵完成任务交接","dur":1,"start":47,"time":"47–48","name":"用矩阵完成任务交接","sub":"把一格待办写清楚，让同伴能独立判断是否通过。","notes":"我们已经用同一笔申领走过需求、开发和验收。现在请两人一组，打开空白矩阵。|先各写一列，再把其中一格交给对方。能否独立判断通过，是这次交接的检验方法。","screen":"第 3 章　用矩阵完成任务交接","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":22,"N":"22","cd":"3.1","ch":3,"chapter":"用矩阵完成任务交接","dur":4,"start":48,"time":"48–52","name":"选一个触点，沿这一列写出待办","sub":"四分钟选一列、写两格，优先填最容易出错的两项。","notes":"沿用刚才那句反馈。请打开“填矩阵”或 Excel 空白表，先用一分钟复述五个触点，再用三分钟任选一列，至少写两个有关联的动作。屏幕提示的是“点击查看积分”，你也可以选其他列。|没有涉及的格子可以空着，不确定的标为待确认。圈出最容易被误解的一格，交给同伴。暂时不要解释，让对方说准备怎么验。","screen":"提交申领、收到到账邮件、点击查看积分、登录账户、核对积分明细。任选一列写两件待办。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":23,"N":"23","cd":"3.2","ch":3,"chapter":"用矩阵完成任务交接","dur":6,"start":52,"time":"52–58","name":"让同伴找个反例，再改写一格","sub":"同伴的反例能暴露遗漏的条件，把它补进验收标准。","notes":"前三分钟只读对方那一格。比如“打开积分页”，同伴可以问“如果只能看到余额，找不到申领 017 呢？”后面三分钟写清负责人、依赖、交付物，再把暴露出的条件补进标准。|请同伴读一遍改后的句子，“已登录会员点击回执，应直接看到申领 017 新增 320 分”。现在他能独立判定了吗？请保存或导出记录。再拿出开场时记下的那条真实需求。","screen":"反例 → 明确责任与依赖 → 写出起始状态、动作和可观察结果。","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]},{"i":24,"N":"24","cd":"3.3","ch":3,"chapter":"用矩阵完成任务交接","dur":2,"start":58,"time":"58–60","name":"换成你的需求，再问三句","sub":"从用户的结果，写到团队的验收标准。","notes":"用自己的需求回答这三句。谁想要什么结果？他从哪一步走到哪一步？最容易卡住的触点需要谁提供什么？把旅程写成表头，先填一列，从里面选一格写成同伴能验证的标准。|课后打开需求工具箱第 02 步，或把脱敏后的练习记录交给集合 Skill。写清规则用 03，安排交接用 06，验证结果用 07。保留自己的判断，缺证据就标未验证。","screen":"谁在什么场景想得到什么结果？从哪开始，哪里会卡，怎样算办完？关键一步，需要谁提供什么支持？","links":[{"to":2,"x":1265,"y":10,"w":310,"h":70}]}],images=["slides/01.jpg", "slides/02.jpg", "slides/03.jpg", "slides/04.jpg", "slides/05.jpg", "slides/06.jpg", "slides/07.jpg", "slides/08.jpg", "slides/09.jpg", "slides/10.jpg", "slides/11.jpg", "slides/12.jpg", "slides/13.jpg", "slides/14.jpg", "slides/15.jpg", "slides/16.jpg", "slides/17.jpg", "slides/18.jpg", "slides/19.jpg", "slides/20.jpg", "slides/21.jpg", "slides/22.jpg", "slides/23.jpg", "slides/24.jpg"],home="1",mx={
+ "layers":["策略","内容","产品","数据","技术"],
+ "generic":["进入页面","提交资料","等待处理","收到结果","核对结果"],
+ "guide":[
+  ["谁能进入？","谁能提交？","哪些要复核？","何时通知？","能查哪些？"],
+  ["说明用途","写填写提示","说明等多久","说清下一步","解释结果"],
+  ["设置功能入口","设计表单","展示进度","设置查看按钮","打开详情"],
+  ["记录来源","保存提交记录","更新处理状态","关联本次结果","核对原记录"],
+  ["判断权限","防重复提交","处理超时","防重复通知","校验访问权限"]
+ ],
+ "touch":["提交申领","收到到账邮件","点击查看积分","登录账户","核对积分明细"],
+ "case":[
+  ["确认申领资格","核对收件资格","确定目标站点","按登录状态分流","仅查本人积分"],
+  ["说明申领条件","区分新增与余额","写清按钮文案","提示登录后继续","标明积分来源"],
+  ["设计申领表单","制作回执模板","链接到积分页","登录后回到明细","展示对应申领"],
+  ["关联订单与会员","读取账本实值","记录点击来源","匹配会员身份","核对申领编号"],
+  ["校验订单归属","同笔只发一次","校验目标链接","保留返回地址","按会员查询账本"]
+ ],
+ "tasks":[
+  ["产品","登录后回到明细","产品负责人","评审前","明确登录后返回本站积分明细的路径","未登录时从回执进入，登录后直接看到申领 017 新增 320 积分。"],
+  ["技术","保留返回地址","研发","联调前","登录前保存本站的目标地址并校验返回路径","登录成功后继续原任务，已登录时直接到明细。"],
+  ["数据","匹配会员身份","后端","测试前","准备申领与所属会员一致的授权样例","核对申领 017 与测试会员的归属，禁止查看其他会员的记录。"]
+ ]
+}
+,total=pages.length;
+const $=s=>document.querySelector(s),panel=$('#pane'),work=$('#work');
+let n=1,lastScroll=0,dirty=false;
+function el(tag,cl,text){const x=document.createElement(tag);x.className=cl;x.textContent=text||'';return x}
+function picture(i){
+ const x=el('button','thumb'),a=el('img');a.alt=pages[i-1].name;a.src=images[i-1];x.append(a);x.onclick=()=>show(i);return x}
+for(const [k,txt] of [[1,'课程导入　从需求到产品功能'],[8,'方法　通用矩阵'],[13,'案例　五个触点的待办矩阵'],[14,'交接　把一格变成任务']]){
+ let a=el('figure'),c=el('figcaption');c.append(el('b','',pages[k-1].cd),txt);a.append(picture(k),c);$('#featured').append(a)}
+const stage=i=>pages[i-1].chapter;
+pages.forEach(p=>{
+const a=el('article'),box=el('div'),right=el('div'),sm=el('small','',p.time+' 分钟　 /　 '+stage(p.i)),print=el('b','printOnly',p.screen);print.style.display='none';sm.append(print);box.append(picture(p.i),sm);const h=el('h2');h.append(el('span','number',p.cd),p.name);right.append(h,el('p','sub',p.sub));p.notes.split('|').forEach(t=>right.append(el('p','',t)));a.append(box,right);$('#listing').append(a);a.id='list'+p.i});
+function hotspots(a){
+ const root=$('#links');root.replaceChildren();
+ const loc=(x,y,w,h)=>'left:'+x/16+'%;top:'+y/9+'%;width:'+w/16+'%;height:'+h/9+'%;';
+ if(a.i===8||a.i===13){
+  const example=a.i===13,cols=example?mx.touch:mx.generic,arr=example?mx.case:mx.guide;
+  const row=el('div','mark'),col=el('div','mark'),msg=el('div','detailHint');root.append(row,col,msg);row.hidden=col.hidden=msg.hidden=true;
+  for(let r=0;r<5;r++)for(let c=0;c<5;c++){
+   const t=el('button','cell');t.style.cssText=loc(230+259*c,349+75*r,259,75);t.dataset.spot=r+'-'+c;
+   const text=cols[c]+' × '+mx.layers[r]+'　'+arr[r][c];t.setAttribute('aria-label',text);
+   function light(){row.hidden=col.hidden=msg.hidden=false;row.style.cssText=loc(74,349+75*r,1451,75);col.style.cssText=loc(230+259*c,283,259,441);msg.textContent=text+(example&&c===3&&r===2?'　→  查看交接任务':'')}
+   function reset(){row.hidden=col.hidden=msg.hidden=true}
+   t.onmouseenter=light;t.onfocus=light;t.onmouseleave=reset;t.onblur=reset;t.onclick=()=>{if(example&&r===2&&c===3){show(14);return}light()};
+   root.append(t)
+  }
+ }
+ for(const l of a.links){
+  if(a.i===13&&l.to===14)continue;
+  const btn=el('button','link'+(a.i===1?' coverLink':''));btn.dataset.to=l.to;btn.style.cssText=loc(l.x,l.y,l.w,l.h);btn.setAttribute('aria-label',l.to===2?'课程目录':pages[l.to-1].name);if(a.i===18&&l.to===19)btn.id='emailButton';btn.title=btn.getAttribute('aria-label');btn.onclick=()=>show(l.to);root.append(btn);
+ }
+}
+function fit(){const r=$('#stage').getBoundingClientRect();$('#picture').style.width=Math.min(r.width,r.height*16/9)+'px'}
+function route(v){try{history.replaceState(null,'','#'+v)}catch{}}
+function show(i){if(!document.body.classList.contains('view'))lastScroll=window.scrollY;
+n=Math.max(1,Math.min(total,i));const a=pages[n-1];document.body.classList.add('view');$('#current').alt=a.screen;$('#current').src=images[n-1];hotspots(a);$('#pos').textContent=a.N+' / '+total;$('#time').textContent=a.time+' 分钟';$('#heading').textContent=a.cd+'　'+a.name;$('#track').style.width=n*100/total+'%';$('#back').disabled=n===1;$('#next').disabled=n===total;route(n);fit()}
+function list(){document.body.classList.remove('view');route('all');window.scrollTo(0,lastScroll)}
+function readHash(){const hash=location.hash.slice(1)||home;hash==='all'?list():show(parseInt(hash)||1)}
+window.addEventListener('hashchange',readHash);window.addEventListener('resize',fit);readHash();
+$('#back').onclick=()=>show(n-1);$('#next').onclick=()=>show(n+1);$('#play').onclick=()=>show(1);$('#overview').onclick=list;
+$('#full').hidden=!document.fullscreenEnabled;$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+document.addEventListener('fullscreenchange',()=>{$('#full').textContent=document.fullscreenElement?'退出全屏':'全屏';fit()});
+$('#close').onclick=()=>panel.close();$('#backwork').onclick=()=>work.close();$('#lab').onclick=()=>work.showModal();
+function info(isMenu){const v=$('#detail'),d=pages[n-1];v.replaceChildren();v.className=isMenu?'inside menu':'inside';$('#dtitle').textContent=isMenu?'24 页　/　60 分钟':'讲师备注　 /　 '+d.time+' 分钟';
+if(isMenu){v.append(el('div','','← → 翻页　G 目录　N 显示备注　F 全屏　Esc 关闭。备注会投到当前屏幕。'));pages.forEach(a=>{let b=el('button',(a.i===n?'current ':'')+(!a.cd.includes('.')?'chapter':''));b.append(el('b','',a.cd),a.name);b.onclick=()=>{panel.close();show(a.i)};v.append(b)})}
+else{v.append(el('h2','',d.cd+'　'+d.name));d.notes.split('|').forEach(t=>v.append(el('p','',t)));v.append(el('small','','第 '+d.N+' 页　 /　 建议 '+d.dur+' 分钟　 /　 '+stage(n)))}panel.showModal();panel.scrollTop=0}
+$('#menu').onclick=()=>info(true);$('#notes').onclick=()=>info(false);
+const labs=[['具体待办和负责人','谁负责，具体交出什么？'],['依赖与交接时间','谁需要先完成什么，何时能接手？'],['同伴提出的反例','怎样的情况会让这件事走不通？'],['验收标准','在什么状态下，做什么，看到什么才算通过？']];
+const nc=mx.touch.map((t,i)=>i===3?t+'（如需）':t);
+let selected;
+const handoffs=new Map();
+function remember(){
+ if(!selected)return;
+ const k=selected.join('-'),values=labs.map((_,i)=>$('#field'+i).value.trim());
+ if(values.some(Boolean))handoffs.set(k,values);else handoffs.delete(k)
+}
+function choose(r,c){
+ remember();selected=[r,c];
+ const stored=handoffs.get(selected.join('-'))||[];
+ labs.forEach((_,i)=>$('#field'+i).value=stored[i]||'');
+ $('#where').textContent='交接事项　'+nc[c]+' × '+mx.layers[r];
+ document.querySelectorAll('#write td').forEach(d=>d.classList.toggle('sel',d.firstElementChild.id==='m'+r+c));
+}
+const table=$('#write'),head=table.createTHead().insertRow();for(const q of ['支撑面',...nc])head.append(el('th','',q));
+const tb=table.createTBody();mx.layers.forEach((q,r)=>{let tr=tb.insertRow();tr.append(el('th','',q));nc.forEach((t,c)=>{let box=tr.insertCell(),a=el('textarea');a.id='m'+r+c;a.rows=2;a.setAttribute('aria-label',t+' × '+q);a.onfocus=()=>choose(r,c);box.append(a)})});
+labs.forEach(([a,b],i)=>{const l=el('label','',a),x=el('textarea');x.placeholder=b;x.id='field'+i;l.append(x);$('#fields').append(l)});
+choose(2,2);
+work.oninput=()=>{dirty=true;$('#written').textContent='有未导出的更改，请在关闭前保存。'};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+$('#export').onclick=()=>{remember();const out=['点线面　/　会员积分申领 017　/　课堂练习','课堂模拟，实际发送与跳转仍需另行验证。'];
+ nc.forEach((t,j)=>{out.push('',(j+1)+'　'+t);mx.layers.forEach((q,i)=>{let val=$('#m'+i+j).value.trim();if(val)out.push(q+'　'+val)})});
+ if(!handoffs.size)handoffs.set(selected.join('-'),[]);
+ for(const [k,values] of handoffs){
+  const [r,c]=k.split('-').map(Number);
+  out.push('','交接事项　'+nc[c]+' × '+mx.layers[r],$('#m'+r+c).value.trim()||'待补充');
+  labs.forEach(([q],i)=>out.push(q+'　'+(values[i]||'待补充')));
+ }
+ let a=el('a');a.download='点线面-我的事项矩阵.txt';a.href=URL.createObjectURL(new Blob(['\ufeff'+out.join('\r\n')],{type:'text/plain;charset=utf-8'}));document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;$('#written').textContent='已请求下载，请检查下载目录。'};
+window.addEventListener('keydown',e=>{if(panel.open||work.open||!document.body.classList.contains('view')||e.ctrlKey||e.altKey||e.metaKey)return;
+switch(e.key.toLowerCase()){case 'arrowleft':case 'pageup':case 'arrowup':show(n-1);break;case 'arrowright':case 'pagedown':case 'arrowdown':show(n+1);break;case ' ':if(e.target.tagName==='BUTTON')return;show(n+1);break;case 'home':show(1);break;case 'end':show(total);break;case 'g':info(true);break;case 'n':info(false);break;case 'f':$('#full').click();break;default:return}e.preventDefault()});
+</script></body></html>

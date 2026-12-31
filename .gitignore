@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+tmp/
+/*.zip
+/*.txt
+/我的需求.md
+/需求工作簿.md
